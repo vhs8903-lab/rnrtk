@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대과 급제의 길</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Brush+Script&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 귀엽지만 시대 느낌이 나는 과거길 모험, 교실에서 태블릿으로 푼다
+   IDEA: 실제 옛길과 궁궐 사진 위를 걸어가는 꼬마 선비의 과거길
+   PICTURE: 관문마다 실제 장소 사진 + 그 위에서 움직이는 선비, 자료도 실제 사진
+   COLOUR and TYPE: 한지 바탕, 단청 녹청·주홍·황 / Jua 제목, Gowun Dodum 본문, 홍패는 Noto Serif KR
+   LAYOUT: 위 장면, 아래 문제 카드 한 장. 지도에서 관문을 차례로 연다 */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e4,#1b1a17);--paper:light-dark(#fffdf7,#262420);--ink:light-dark(#221d18,#efe8da);--sub:light-dark(#6a6157,#b9b0a2);
+--g:light-dark(#1f6f5c,#53b596);--gd:#174f42;--r:light-dark(#c8402a,#ef7b62);--y:#e8b23a;--line:light-dark(#e3d9c5,#3b3731);--soft:light-dark(#efe6d2,#2f2c27);--ok:light-dark(#1f7a40,#62d18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.jua{font-family:"Jua",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 16px}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button:disabled{cursor:default}
+.btn{background:var(--g);border-color:var(--g);color:#fff;font-family:"Jua";font-size:20px;padding:10px 24px}
+.btn.red{background:var(--r);border-color:var(--r)}
+.ghost{background:transparent}
+.wrap{max-width:1100px;margin:auto;padding:0 max(4vw,14px)}
+.screen{display:none}.screen.on{display:block}
+.top{background:var(--gd);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;justify-content:space-between;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.top b{font-family:"Jua";font-weight:400;font-size:21px}
+.top .bag{display:flex;gap:8px;flex-wrap:wrap;font-size:15px}
+.top .bag span{background:#ffffff22;border-radius:20px;padding:3px 10px}
+.top button{min-height:40px;padding:4px 12px;background:transparent;color:#fff;border-color:#ffffff66;font-size:15px}
+.dan{height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Crect width='28' height='14' fill='%23c8402a'/%3E%3Cpath d='M0 7 7 0 14 7 7 14Z' fill='%23e8b23a'/%3E%3Cpath d='M14 7 21 0 28 7 21 14Z' fill='%231f6f5c'/%3E%3Ccircle cx='7' cy='7' r='2.4' fill='%23fff'/%3E%3Ccircle cx='21' cy='7' r='2.4' fill='%23fff'/%3E%3C/svg%3E") repeat-x}
+/* 첫 화면 */
+#intro .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;padding-block:28px}
+@media(max-width:760px){#intro .hero{grid-template-columns:minmax(0,1fr)}}
+#intro h1{font-size:clamp(40px,6vw,60px);color:var(--g)}
+#intro .lede{font-size:19px;margin:12px 0}
+.heroimg{border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--soft)}.heroimg svg{display:block;width:100%;height:auto}
+.scroll-paper{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 6px 0 var(--soft)}
+.scroll-paper h3{font-size:22px;margin:14px 0 6px;color:var(--r)}.scroll-paper h3:first-child{margin-top:0}
+.scroll-paper ul{margin:0;padding-left:1.2em}.scroll-paper li{margin:3px 0}
+.route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.route span{background:var(--soft);border-radius:20px;padding:3px 10px}
+table.grade{border-collapse:collapse;width:100%;font-size:16px}table.grade td{padding:5px 6px;border-bottom:1px dashed var(--line)}table.grade td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.form{display:grid;gap:12px;margin-top:18px}
+.form .row{display:flex;gap:10px;flex-wrap:wrap}
+.form input{font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);flex:1 1 140px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg button{text-align:left;display:grid;gap:2px;padding:10px 14px}
+.seg button b{font-family:"Jua";font-weight:400;font-size:21px}.seg button small{font-size:14px;color:var(--sub);line-height:1.4}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}.seg button[aria-pressed=true] small{color:#e5f2ec}
+.msg{color:var(--r);min-height:1.5em;font-size:15px}
+/* 장면 */
+.scene-box{position:relative;max-width:1100px;margin:auto}
+.scene{width:100%;aspect-ratio:2/1;max-height:46vh;display:block;border-radius:0 0 22px 22px;background:#cfd8cf}
+.scene-box .tag{position:absolute;left:14px;top:12px;background:#fffdf7ee;color:#221d18;border-radius:12px;padding:4px 12px;font-family:"Jua";font-size:18px;box-shadow:0 2px 0 #0003}
+.scene-box .item{position:absolute;right:14px;top:12px;background:#221d18d9;color:#fff;border-radius:12px;padding:4px 12px;font-size:15px}
+.walker{transition:transform .9s cubic-bezier(.4,1.3,.6,1),opacity .9s}
+@media (prefers-reduced-motion:reduce){.walker{transition:none}.bob{animation:none!important}}
+.bob{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+/* 지도 */
+#map h2{font-size:30px;margin:22px 0 6px}
+.mapfig{background:var(--paper);border:2px solid var(--line);border-radius:22px;overflow:hidden;margin:12px 0}
+.mapfig svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}.node.lock{cursor:not-allowed}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0 30px}
+.legend button{text-align:left;display:grid;gap:2px;padding:0 0 10px;overflow:hidden}
+.legend button img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;margin-bottom:6px}
+.legend button:disabled img{filter:grayscale(1) opacity(.6)}
+.legend button b,.legend button small{padding:0 12px}
+.legend button b{font-family:"Jua";font-weight:400;font-size:19px}
+.legend button small{color:var(--sub);font-size:14px}
+.legend button.done{border-color:var(--ok)}.legend button.cur{border-color:var(--r);box-shadow:0 0 0 3px #c8402a33}
+/* 카드 */
+#play .wrap{padding-block:18px 40px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 6px 0 var(--soft);max-width:880px;margin:auto}
+.card .kicker{display:flex;justify-content:space-between;gap:10px;color:var(--sub);font-size:15px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+.king{display:inline-block;background:var(--gd);color:#fff;font-family:"Jua";font-size:16px;border-radius:20px;padding:2px 12px;margin-right:6px}
+.dots{display:flex;gap:5px;align-items:center}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--g)}
+.prompt{font-size:clamp(20px,2.6vw,24px);font-family:"Jua";line-height:1.38;margin:6px 0 16px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--r);margin:0 4px;text-align:center;color:var(--r)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opts button{text-align:left;font-size:18px;padding:12px 16px;min-height:56px}
+.opts button.right{background:#1f7a40;color:#fff;border-color:#1f7a40}
+.opts button.wrong{background:light-dark(#fbe3dd,#4a2a24);border-color:var(--r);text-decoration:line-through;color:var(--sub)}
+.fb{margin-top:14px;border-radius:14px;padding:12px 16px;display:none;line-height:1.65}
+.fb.show{display:block}.fb.ok{background:light-dark(#e2f3e6,#1f3326)}.fb.no{background:light-dark(#fbe9e4,#3e2622)}
+.fb b{font-family:"Jua";font-weight:400;font-size:20px;display:block}
+.nav{margin-top:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.photo{margin:12px 0 0;background:var(--soft);border-radius:14px;padding:10px}
+.photo img{display:block;max-width:100%;max-height:340px;margin:auto;border-radius:8px}
+.photo figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.pool,.slots{display:flex;flex-wrap:wrap;gap:8px}
+.pool button{background:var(--soft);font-size:17px}.pool button.used{opacity:.25}
+.slots{min-height:70px;border:2px dashed var(--line);border-radius:14px;padding:10px;margin:12px 0;counter-reset:k;align-items:center}
+.slots span{counter-increment:k;background:var(--g);color:#fff;border-radius:12px;padding:8px 12px}.slots span::before{content:counter(k) ". ";opacity:.8}
+.slots span.bad{background:var(--r)}.slots em{color:var(--sub);font-style:normal}
+.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}
+.mrow>b{font-family:"Jua";font-weight:400;font-size:20px;min-width:9em}
+.mrow .ch{display:flex;gap:8px;flex-wrap:wrap}
+.mrow .ch button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.mrow.bad>b{color:var(--r)}.mrow.good>b{color:var(--ok)}
+.mrow .hint{flex-basis:100%;color:var(--r);font-size:15px;display:none}.mrow.bad .hint{display:block}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+table.why{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.why th,table.why td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+table.why th{background:var(--soft);font-family:"Jua";font-weight:400;font-size:17px}
+.fam{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px;margin:8px 0}
+.fam span{background:var(--soft);border-radius:10px;padding:6px 10px}
+/* 수능형 */
+.exam{background:#fff;color:#111;border-color:#111;box-shadow:none;border-radius:6px}
+.exam .q{font-size:18.5px;font-weight:700;line-height:1.5;margin:0 0 12px}.exam .q em{font-style:normal;font-weight:400}
+.exam .src{border:1.5px solid #111;padding:14px 16px;margin:0 0 14px;font-size:17px}
+.exam .src p{margin:0 0 6px}.exam .src img{display:block;max-width:100%;max-height:260px;margin:0 auto 8px}
+.exam .opts button{background:#fff;color:#111;border:1px solid #bbb;border-radius:6px}
+.exam .opts button.right{background:#1f7a40;color:#fff}.exam .opts button.wrong{background:#fde2dc;color:#666}
+.exam .fb.ok{background:#e2f3e6}.exam .fb.no{background:#fbe9e4}.exam .kicker{color:#555}
+.exam .ghost{color:#111;border-color:#ccc}
+/* 저울 */
+.scale svg{width:100%;max-width:540px;display:block;margin:auto}
+.beam{transition:transform .6s cubic-bezier(.4,1.6,.6,1);transform-origin:270px 70px}
+.ccards{display:grid;gap:8px;margin:12px 0}
+.ccard{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:8px 12px}
+.ccard .ch{display:flex;gap:6px}.ccard button{min-height:44px;padding:4px 12px;font-size:16px}
+.ccard button[data-v=g][aria-pressed=true]{background:#1f7a40;color:#fff;border-color:#1f7a40}
+.ccard button[data-v=b][aria-pressed=true]{background:var(--r);color:#fff;border-color:var(--r)}
+.verdict{display:grid;gap:8px;margin-top:12px}
+.verdict button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.story{border-left:6px solid var(--y)}.story ul{padding-left:1.2em;margin:6px 0}
+.talk{background:var(--soft);border-radius:16px;padding:14px 16px;margin:10px 0;position:relative}
+.talk b{font-family:"Jua";font-weight:400;color:var(--g)}
+/* 붕당 */
+.treebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+@media(max-width:760px){.treebox{grid-template-columns:minmax(0,1fr)}}
+.tree svg{width:100%;display:block}
+.tn{cursor:pointer}.tn:focus-visible rect,.tn:focus-visible circle,.tn:focus-visible path{stroke:var(--y);stroke-width:4}
+.tn.on rect,.tn.on circle,.tn.on path{stroke:#e8b23a;stroke-width:5}
+.tinfo{font-size:15px;color:var(--sub);background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;min-height:64px}
+.tinfo b{color:var(--ink)}
+.pass{text-align:center}.pass .big{font-family:"Jua";font-size:clamp(34px,5vw,48px);color:var(--g)}
+/* 결과 */
+.ladder{display:grid;gap:6px;max-width:760px;margin:18px auto}
+.ladder div{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--paper);font-size:17px}
+.ladder div b{font-family:"Jua";font-weight:400;font-size:20px}
+.ladder div.me{border-color:var(--r);background:light-dark(#fff1e8,#3b2a22);box-shadow:0 0 0 3px #c8402a33}
+.ladder div.me::after{content:"◀ 그대는 여기!";font-family:"Jua";color:var(--r);font-size:18px}
+.ladder div span{color:var(--sub);font-size:15px;margin-left:auto}
+.hongpae{background:#b5281c;color:#fff4dc;border-radius:10px;padding:clamp(18px,4vw,36px);max-width:760px;margin:20px auto;box-shadow:0 0 0 6px #e8b23a inset,0 10px 0 #0002;position:relative}
+.hongpae h2{font-family:"Noto Serif KR";font-size:clamp(34px,6vw,54px);text-align:center;letter-spacing:.2em}
+.hongpae .who{font-family:"Noto Serif KR";font-size:clamp(24px,4vw,34px);text-align:center;margin:10px 0}
+.hongpae .rank{font-family:"Jua";font-size:clamp(26px,4vw,36px);text-align:center;color:#ffd770}
+.hongpae table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.hongpae td{border-top:1px solid #ffffff44;padding:6px 4px}.hongpae td:last-child{text-align:right}
+.hongpae .seal{position:absolute;right:18px;top:18px;width:64px;height:64px;border:3px solid #ffd770;border-radius:8px;display:grid;place-items:center;font-family:"Noto Serif KR";font-size:20px;color:#ffd770;transform:rotate(-8deg)}
+.fail{background:var(--paper);border:2px dashed var(--line);border-radius:14px;padding:20px;max-width:760px;margin:20px auto}
+.fail h2{text-align:center}
+.fail table{width:100%;border-collapse:collapse}.fail td{border-top:1px solid var(--line);padding:6px 4px}.fail td:last-child{text-align:right}
+
+/* 첫 화면: 방(榜)과 응시 원서 */
+.brush{font-family:"Nanum Brush Script",cursive}
+.bang{position:relative;max-width:900px;margin:22px auto 0}
+.bang .rod{height:22px;border-radius:12px;background:linear-gradient(#7a4b25,#4a2a12);box-shadow:0 3px 0 #0003;position:relative;z-index:2}
+.bang .rod::before,.bang .rod::after{content:"";position:absolute;top:-5px;width:18px;height:32px;border-radius:9px;background:#3a200d}.bang .rod::before{left:-8px}.bang .rod::after{right:-8px}
+.bang .paper{margin:0 14px;background:#f8f0dc;background-image:radial-gradient(#0000000a 1px,transparent 1px),linear-gradient(90deg,#ffffff55,#0000 30%,#0000 70%,#ffffff55);background-size:6px 6px,100% 100%;color:#2a1a10;padding:clamp(18px,4vw,40px) clamp(18px,5vw,56px);text-align:center;animation:unroll 1.3s cubic-bezier(.3,.8,.3,1) both;position:relative;overflow:hidden}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+#intro .bang h1{font-family:"Noto Serif KR",serif;font-size:clamp(34px,5.5vw,58px);color:#7a1d12;letter-spacing:.12em}
+.bang .sub{font-family:"Jua";color:#a0522d;font-size:18px;margin:4px 0 12px}
+.bang .decree{font-size:clamp(25px,3.4vw,34px);line-height:1.5;margin:6px 0 0}
+.bang .decree b{color:#7a1d12;font-weight:400}
+.bang .seal{position:absolute;right:clamp(14px,4vw,48px);bottom:clamp(12px,3vw,30px);width:86px;height:86px;border:4px solid #c8352a;color:#c8352a;font-family:"Noto Serif KR";font-size:22px;line-height:1.1;display:grid;place-items:center;border-radius:8px;transform:rotate(-9deg);opacity:0;animation:stamp .45s 1.4s cubic-bezier(.2,1.6,.4,1) forwards;background:#c8352a12}
+@keyframes stamp{from{opacity:0;transform:rotate(-9deg) scale(2.4)}to{opacity:.92;transform:rotate(-9deg) scale(1)}}
+.bang .reader{position:absolute;left:clamp(6px,2vw,30px);bottom:6px;width:64px;opacity:0;animation:fadein .6s 1.2s forwards}
+@keyframes fadein{to{opacity:1}}
+.apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;max-width:900px;margin:22px auto 30px;align-items:start}
+@media(max-width:760px){.apply{grid-template-columns:minmax(0,1fr)}}
+.sigwon{background:#fbf6e8;color:#2a1a10;border:2px solid #c9b48a;border-radius:6px;padding:18px 20px;background-image:repeating-linear-gradient(90deg,transparent 0 46px,#c8352a22 46px 47px)}
+.sigwon h3{font-family:"Noto Serif KR";color:#7a1d12;font-size:24px;margin:0 0 2px;letter-spacing:.1em}
+.sigwon p{margin:0 0 10px;color:#6a5a45;font-size:15px}
+.sigwon label{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:end;gap:8px;margin:10px 0;font-family:"Jua";font-size:18px;color:#7a1d12}
+.sigwon input{font-family:"Nanum Brush Script",cursive;font-size:32px;border:0;border-bottom:2px solid #2a1a10;background:transparent;color:#1a120a;padding:2px 4px;width:100%;border-radius:0}
+.sigwon input::placeholder{color:#b9a98b;font-size:24px}
+.baek h3{font-family:"Jua";font-weight:400;font-size:20px;margin:0 0 8px}
+.baek .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bp{position:relative;text-align:center;background:#fffdf6;color:#2a1a10;border:2px solid #d8ccb1;border-radius:6px;padding:12px 10px 14px;box-shadow:inset 0 0 0 5px #fffdf6,inset 0 0 0 6px #c9b48a;min-height:250px;display:grid;align-content:start;gap:4px;transition:transform .25s,box-shadow .25s}
+.bp:hover{transform:translateY(-3px)}
+.bp .t{font-family:"Noto Serif KR";font-size:15px;color:#8a7a5c;letter-spacing:.3em}
+.bp .big{font-family:"Noto Serif KR";font-size:44px;color:#1a120a;line-height:1.1}
+.bp .ko{font-family:"Jua";font-size:20px;color:#7a1d12}
+.bp .nm{font-family:"Nanum Brush Script",cursive;font-size:30px;min-height:1.2em;color:#1a120a}
+.bp small{font-size:14px;color:#6a5a45;line-height:1.45}
+.bp[aria-pressed=true]{border-color:#c8352a;box-shadow:inset 0 0 0 5px #fffdf6,inset 0 0 0 6px #c8352a,0 6px 0 #c8352a33}
+.bp .ok{position:absolute;right:8px;top:8px;width:50px;height:50px;border:3px solid #c8352a;color:#c8352a;border-radius:6px;font-family:"Noto Serif KR";font-size:15px;line-height:1.05;display:none;place-items:center;transform:rotate(10deg);background:#c8352a10}
+.bp[aria-pressed=true] .ok{display:grid;animation:stamp2 .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp2{from{transform:rotate(10deg) scale(2);opacity:0}}
+/* 2쪽: 과거길 미리 보기 */
+.preview{max-width:1000px;margin:22px auto 30px}
+.preview h2{font-size:clamp(30px,4.4vw,42px);color:var(--g);text-align:center}
+.preview .lead{text-align:center;color:var(--sub);margin:4px 0 14px}
+.mapscroll{background:#f8f0dc;border-radius:10px;border:2px solid #c9b48a;overflow:hidden;animation:unroll2 1s ease both}
+@keyframes unroll2{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.mapscroll svg,.stairs svg{display:block;width:100%;height:auto}
+.pop{opacity:0;animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+.stairs{margin-top:18px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 14px 6px}
+.stairs h3{font-family:"Jua";font-size:24px;text-align:center;color:var(--r)}
+.rules3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:700px){.rules3{grid-template-columns:minmax(0,1fr)}}
+.rules3 div{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px}
+.rules3 b{display:block;font-family:"Jua";font-weight:400;font-size:20px;color:var(--g)}
+@media (prefers-reduced-motion:reduce){.bang .paper,.mapscroll,.pop{animation:none;opacity:1}.bang .seal,.bang .reader{animation:none;opacity:1}}
+footer{color:var(--sub);font-size:13px;padding:24px 0 40px}footer details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){.top .bag{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="sb" viewBox="0 0 60 92">
+   <ellipse cx="30" cy="89" rx="18" ry="3" fill="#0004"/>
+   <circle cx="46" cy="56" r="11" fill="#c98b4a" stroke="#6b4226" stroke-width="1.2"/><path d="M38 50l16 12" stroke="#8a5a2b" stroke-width="2"/>
+   <path d="M15 88 19 52q11-8 22 0l4 36z" fill="var(--robe,#d6e6f2)" stroke="#2b2b2b" stroke-width="1.6"/>
+   <path d="M30 46v42" stroke="#2b2b2b" stroke-width="1"/><path d="M20 66h20" stroke="#7a2b20" stroke-width="3"/>
+   <path d="M19 54 9 70q4 4 9 0l4-10" fill="var(--robe,#d6e6f2)" stroke="#2b2b2b" stroke-width="1.4"/>
+   <circle cx="30" cy="36" r="13" fill="#ffe0c4" stroke="#2b2b2b" stroke-width="1.4"/>
+   <circle cx="25" cy="36" r="1.8" fill="#222"/><circle cx="35" cy="36" r="1.8" fill="#222"/>
+   <path d="M27 42q3 2 6 0" stroke="#222" stroke-width="1.4" fill="none"/>
+   <circle cx="22" cy="40" r="2.4" fill="#f4a3a0" opacity=".7"/><circle cx="38" cy="40" r="2.4" fill="#f4a3a0" opacity=".7"/>
+   <rect x="21" y="8" width="18" height="16" rx="5" fill="#1d1d1d"/>
+   <ellipse cx="30" cy="24" rx="27" ry="5" fill="#1d1d1d" opacity=".92"/>
+   <path d="M18 26q-2 14 4 20M42 26q2 14-4 20" stroke="#1d1d1d" stroke-width="1" fill="none"/>
+  </symbol>
+  <symbol id="flower" viewBox="0 0 40 60">
+   <path d="M8 58Q14 30 34 6" stroke="#2f7a3a" stroke-width="2.4" fill="none"/>
+   <g fill="#f37aa8"><circle cx="34" cy="6" r="5"/><circle cx="28" cy="14" r="4.5"/><circle cx="22" cy="23" r="4.5"/><circle cx="17" cy="33" r="4"/></g>
+   <g fill="#ffd84a"><circle cx="34" cy="6" r="1.8"/><circle cx="28" cy="14" r="1.6"/><circle cx="22" cy="23" r="1.6"/></g>
+  </symbol>
+  <symbol id="pine" viewBox="0 0 40 70"><rect x="18" y="44" width="5" height="24" fill="#6b4226"/><path d="M20 4 4 30h10L2 48h36L26 30h10z" fill="#2f6e4a"/></symbol>
+  <symbol id="torch" viewBox="0 0 20 60"><rect x="8" y="18" width="4" height="40" fill="#5a3a1e"/><rect x="5" y="14" width="10" height="7" rx="2" fill="#7a4e26"/></symbol>
+  <symbol id="flame" viewBox="0 0 20 60"><circle cx="10" cy="10" r="16" fill="#ffb84a" opacity=".25"/><path d="M10 -2q11 12 0 20q-11-8 0-20z" fill="#ff7a1a"/><path d="M10 5q5 6 0 11q-5-5 0-11z" fill="#ffe26a"/></symbol>
+  <symbol id="rice" viewBox="0 0 24 24"><path d="M12 2 23 21H1z" fill="#fffaf0" stroke="#bbb" stroke-linejoin="round"/><rect x="6" y="14" width="12" height="7" fill="#25331f"/></symbol>
+ </defs>
+</svg>
+
+<header class="top"><div class="wrap"><b id="who">대과 급제의 길</b><div class="bag" id="bag"></div><button type="button" id="toMap" hidden>과거길 지도</button></div></header>
+<div class="dan"></div>
+
+<section class="screen" id="intro"><div class="wrap">
+ <div id="introA">
+  <div class="bang">
+   <div class="rod"></div>
+   <div class="paper">
+    <p class="sub">14. 조선 정치사 · 광인효현숙경영 복습</p>
+    <h1>榜 · 대과를 시행하노라</h1>
+    <p class="decree brush">나라에서 <b>대과</b>를 열고자 하니,<br>소과에 합격한 <b>생원</b>과 <b>진사</b>는 모두 한양으로 올라오라.<br><b>여섯 관문</b>을 넘어 궁궐에 이른 자에게 <b>홍패</b>를 내리리라.</p>
+    <svg class="reader" viewBox="0 0 60 92" aria-hidden="true"><use href="#sb" width="60" height="92" id="introSb"/></svg>
+    <div class="seal">國王<br>之印</div>
+   </div>
+   <div class="rod"></div>
+  </div>
+  <form class="apply" id="formA">
+   <div class="sigwon">
+    <h3>應試願書 · 응시 원서</h3>
+    <p>붓을 들어 그대의 이름을 적으시오.</p>
+    <label>학번<input id="fid" placeholder="학번" inputmode="numeric" aria-label="학번" autocomplete="off"></label>
+    <label>성명<input id="fname" placeholder="이름" aria-label="이름" autocomplete="off"></label>
+    <p class="msg" id="startMsg" style="margin-top:8px"></p>
+   </div>
+   <div class="baek">
+    <h3>그대가 받은 소과 합격증, <b>백패(白牌)</b>를 고르시오</h3>
+    <div class="cards" role="group" aria-label="생원 또는 진사">
+     <button type="button" class="bp" data-r="생원" aria-pressed="false"><span class="ok">合<br>格</span><span class="t">白 牌</span><span class="big">生員</span><span class="ko">생원</span><span class="nm"></span><small>생원시 합격. 사서오경 같은 <b>유교 경전</b>을 얼마나 잘 이해하는지 시험 봤어요.</small></button>
+     <button type="button" class="bp" data-r="진사" aria-pressed="true"><span class="ok">合<br>格</span><span class="t">白 牌</span><span class="big">進士</span><span class="ko">진사</span><span class="nm"></span><small>진사시 합격. 시(詩)와 부(賦) 같은 <b>글짓기</b> 실력을 시험 봤어요.</small></button>
+    </div>
+    <p style="font-size:15px;color:var(--sub);margin:8px 0 12px">생원과 진사 모두 성균관에 들어가 대과를 볼 수 있어요.</p>
+    <button class="btn red" type="submit" id="nextA" style="width:100%">응시 원서 내기 ▶</button>
+   </div>
+  </form>
+ </div>
+ <div id="introB" hidden></div>
+</div></section>
+
+<section class="screen" id="map"><div class="wrap">
+ <h2>과거길 지도</h2>
+ <p style="margin:0;color:var(--sub)">관문은 순서대로 열려요. 깬 관문은 다시 들어가 복습할 수 있어요.</p>
+ <div class="mapfig" id="mapfig"></div>
+ <div class="legend" id="legend"></div>
+ <p><button type="button" id="resetBtn">처음부터 다시 하기</button> <span class="msg" id="resetMsg"></span></p>
+</div></section>
+
+<section class="screen" id="play">
+ <div class="scene-box" id="sceneBox"></div>
+ <div class="wrap"><div id="stepBox"></div></div>
+</section>
+
+<section class="screen" id="result"><div class="wrap" id="resultBox"></div></section>
+
+<footer class="wrap">
+ <details><summary>사진 출처 (위키미디어 공용)</summary>
+  <ul>
+   <li>문경새재 과거길: Tungdangthanh, CC BY-SA 4.0</li>
+   <li>강 풍경(남한강): Gayeong2133, CC0 · 송파 나루 장면의 배경으로 씀</li>
+   <li>예천 삼강주막: Trainholic, CC BY-SA 3.0</li>
+   <li>숭례문: DoulosCore, CC BY-SA 3.0</li>
+   <li>성균관 명륜당: Christian140, CC BY-SA 3.0</li>
+   <li>경복궁 근정전: Brady Bellini, CC0</li>
+   <li>호랑이: Derek Ramsey, GFDL 1.2 (배경을 지워 씀)</li>
+   <li>삼전도비: Kang Byeong Kee, CC BY 3.0 · 삼전도비 옆 동판: Abasaa, 퍼블릭 도메인</li>
+   <li>동의보감: Ulrich Lange, CC BY 4.0 (국립중앙박물관 소장본)</li>
+   <li>상평통보: Donald Trung Quoc Don, CC BY-SA 4.0 (일부 잘라 씀)</li>
+   <li>탕평비각: Motoko C. K., CC0</li>
+   <li>대한제국 지도(간도 부분): 작자 미상, CC BY-SA 4.0</li>
+  </ul>
+ </details>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='daegwa-road-v2';
+const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h&0x7fffffff};
+const shuf=(arr,seed)=>{let h=hsh(seed)||1;const a=[...arr];for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)&0x7fffffff;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}if(a.join()===arr.join()&&a.length>1)a.push(a.shift());return a};
+const B='＿＿＿＿';
+const IMG={
+ dongui:{src:'img/p_dongui.jpg',cap:'『동의보감』 (국립중앙박물관 소장본)'},
+ samjeon:{src:'img/p_samjeondo.jpg',cap:'삼전도비 (서울 송파구, 1639년에 세움)'},
+ relief:{src:'img/p_relief.jpg',cap:'삼전도비 옆 동판: 인조가 청 태종에게 항복하는 장면'},
+ coin:{src:'img/p_coin.jpg',cap:'상평통보 (常平通寶)'},
+ tang:{src:'img/p_tangpyeong.jpg',cap:'성균관의 탕평비각. 이 건물 안에 탕평비가 있어요.'},
+ gando:{src:'img/p_gando.jpg',cap:'대한제국 지도의 일부. 두만강 북쪽에 間島(간도)라고 적혀 있어요.'}
+};
+const fig=(...ks)=>`<div class="photos">${ks.map(k=>`<figure class="photo"><img src="${IMG[k].src}" alt="${esc(IMG[k].cap)}" loading="lazy"><figcaption>${esc(IMG[k].cap)}</figcaption></figure>`).join('')}</div>`;
+const K7=['광해군','인조','효종','현종','숙종','경종','영조'];
+
+const STAGES=[
+ {n:1,place:'문경새재',title:'호랑이를 피해 고개를 넘어라',scene:'pass',item:'횃불',icon:'🔥',
+  intro:'영남 선비들이 과거 보러 넘던 고개, 문경새재. 그런데 수풀 속에서 호랑이가 어슬렁거린다! 문제를 맞힐 때마다 횃불이 하나씩 켜지고, 호랑이가 물러난다.',
+  qs:[
+   {id:'1a',king:'일곱 왕',k:'order',p:'호랑이가 나타났다! 일곱 왕을 재위 순서대로 놓아 횃불을 밝혀라.',o:K7,ex:'광해군 → 인조 → 효종 → 현종 → 숙종 → 경종 → 영조. 앞글자만 따서 "광인효현숙경영"으로 외워요. 광해군이 즉위한 1608년부터 영조가 세상을 떠난 1776년까지 약 170년의 이야기예요.'},
+   {id:'1b',king:'일곱 왕',k:'mc',p:'일곱 왕 가운데 재위 기간이 가장 긴 왕은? (1724~1776)',o:['숙종','영조','인조','광해군'],a:1,
+    w:['숙종은 46년(1674~1720)으로 두 번째로 길어요.',null,'인조는 26년(1623~1649) 다스렸어요.','광해군은 15년(1608~1623) 다스리고 쫓겨났어요.'],
+    ex:'영조는 1724년부터 1776년까지 52년 동안 다스려, 조선 왕 가운데 가장 오래 왕위에 있었어요. 왕위는 손자 정조에게 이어져요.'},
+   {id:'1c',king:'일곱 왕',k:'mc',p:'재위 기간이 1720~1724년으로 가장 짧은 왕은?',o:['경종','효종','현종','인조'],a:0,
+    w:[null,'효종은 10년(1649~1659) 다스렸어요.','현종은 15년(1659~1674) 다스렸어요.','인조는 26년(1623~1649) 다스렸어요.'],
+    ex:'경종은 장희빈의 아들로 1720년에 왕이 되었지만, 4년 만에 세상을 떠났어요. 그 뒤를 동생 영조가 이어요.'},
+   {id:'1d',king:'광해군 · 인조',k:'multi',p:'왕과 그때 중심이 된 붕당을 짝지어 보세요.',rows:[{l:'광해군',o:['북인','서인'],a:0,h:'광해군을 지지한 세력은 동인에서 갈라져 나온 강경파예요.'},{l:'인조',o:['북인','서인'],a:1,h:'인조반정을 일으킨 세력이 누구였는지 떠올려 보세요.'}],
+    ex:'광해군 때는 북인(그중 대북)이 정권을 잡았어요. 인조반정을 일으킨 서인이 인조 때부터 중심 세력이 돼요.'}
+  ]},
+ {n:2,place:'송파 나루',title:'배를 타고 한강을 건너라',scene:'river',item:'노 젓기',icon:'🚣',
+  intro:'한강 송파 나루에 닿았다. 바로 이웃한 나루터가 인조가 항복한 삼전도! 문제를 맞힐 때마다 노를 저어 강을 건넌다.',
+  qs:[
+   {id:'2a',king:'광해군',k:'mc',p:`광해군의 전후 복구: 토지 개간, ${B} 간행`,o:['동의보감','탕평비','속대전','하멜표류기'],a:0,
+    w:[null,'탕평비는 영조가 성균관에 세운 비석이에요.','『속대전』은 영조 때 만든 법전이에요.','『하멜표류기』는 효종 때 조선에 표류한 네덜란드인 하멜이 쓴 기록이에요.'],
+    ex:'허준이 임진왜란 뒤 완성한 의학책 『동의보감』이에요. 우리 땅에서 나는 약재와 우리 실정에 맞는 치료법을 정리해, 전쟁에 지친 백성을 돌보는 데 쓰였어요. 지금은 유네스코 세계기록유산이에요.',after:['dongui']},
+   {id:'2b',king:'광해군',k:'mc',p:`광해군 때 ${B} 실시: 공납을 특산물 대신 토지에 따라 쌀·베·돈으로 내게 함 (경기도부터)`,o:['대동법','균역법','노비종모법','환국'],a:0,
+    w:[null,'균역법은 영조 때 군포를 1필로 줄인 제도예요.','노비종모법은 영조 때 자녀가 어머니 신분을 따르게 한 법이에요.','환국은 숙종이 집권 붕당을 갈아 치운 정치예요.'],
+    ex:'대동법은 집집마다 특산물을 바치던 공납을, 가진 땅의 넓이에 따라 쌀·베·돈으로 내게 한 제도예요. 땅이 많은 양반은 부담이 늘어 반대했지만, 백성의 부담은 줄었어요. 광해군 때 경기도에서 시작해 100년 뒤 숙종 때 전국으로 퍼져요.'},
+   {id:'2c',king:'광해군',k:'mc',p:`광해군의 ${B}: 명과 후금 사이에서 실리를 추구함 (강홍립 파병)`,o:['중립외교','친명배금','북벌','탕평책'],a:0,
+    w:[null,'친명배금은 인조와 서인이 명과 가까이하고 후금을 멀리한 정책이에요.','북벌은 효종이 청을 치려고 준비한 운동이에요.','탕평책은 영조가 붕당 싸움을 줄이려 한 정책이에요.'],
+    ex:'명이 후금을 치려고 군사를 요구하자, 광해군은 강홍립을 보내면서도 형세를 살피게 했어요. 강홍립은 명군이 지자 후금에 항복했고, 덕분에 조선은 후금과 큰 전쟁을 피했어요. 하지만 서인은 명을 배신했다며 크게 반발했어요.'},
+   {id:'2d',king:'광해군',k:'mc',p:`${B}(1623): 중립외교와 폐모살제를 명분으로 서인이 광해군을 몰아냄`,o:['인조반정','환국','예송','신임사화'],a:0,
+    w:[null,'환국은 숙종 때 일이에요.','예송은 현종 때 상복 기간을 두고 벌인 논쟁이에요.','신임사화는 경종 때 노론이 화를 입은 사건이에요.'],
+    ex:'폐모살제는 새어머니 인목대비를 가두고(폐모) 이복동생 영창대군을 죽인(살제) 일이에요. 서인은 이것이 유교 윤리를 어겼고, 중립외교는 명에 대한 의리를 저버렸다며 광해군을 몰아내고 인조를 세웠어요. 광해군은 왕이 아닌 "군"으로 낮춰져 유배되었어요.'},
+   {id:'2e',king:'인조',k:'mc',p:'인조와 서인 정권이 편 외교 정책은?',o:['친명배금','중립외교','북벌','나선정벌'],a:0,
+    w:[null,'중립외교는 광해군의 외교예요. 서인은 이것을 비판했어요.','북벌은 효종 때예요.','나선정벌은 효종 때 러시아와 싸운 일이에요.'],
+    ex:'인조와 서인은 명과 가까이하고(친명) 후금을 멀리했어요(배금). 이 정책에 후금이 반발했고, 결국 두 번의 호란으로 이어져요.'},
+   {id:'2f',king:'인조',k:'mc',p:`인조 때 ${B}(1627): 인조가 강화도로 피난, 후금과 형제 관계를 맺음`,o:['정묘호란','병자호란','이괄의 난','인조반정'],a:0,
+    w:[null,'병자호란(1636)은 군신 관계를 맺은 전쟁이에요. 인조는 남한산성으로 피란했어요.','이괄의 난(1624)은 반정 공신 이괄이 일으킨 반란이에요.','인조반정(1623)은 인조가 왕이 된 사건이에요.'],
+    ex:'후금이 처음 쳐들어온 정묘호란이에요. 인조는 강화도로 피란했고, 후금이 형, 조선이 아우가 되는 형제 관계를 맺고 화의했어요.'},
+   {id:'2g',king:'인조',k:'order',p:'병자호란(1636)이 일어난 순서대로 놓아 강을 건너라.',o:['후금이 청으로 바뀌고 군신 관계 요구','주화론·주전론 대립','주전론 승리','청 침입','남한산성 피난 (47일)','삼전도의 굴욕'],
+    ex:'후금은 나라 이름을 청으로 바꾸고 임금과 신하의 관계를 요구했어요. 조정은 화친하자(주화론)와 싸우자(주전론)로 갈렸고, 주전론이 이겨 거절하자 청이 쳐들어왔어요. 인조는 남한산성에서 47일을 버티다 삼전도에서 항복했고, 소현세자와 봉림대군이 청에 인질로 끌려갔어요. 삼전도는 지금 건넌 송파 나루 바로 옆 나루터예요.',after:['samjeon','relief']}
+  ],
+  after:[{t:'chaekIntro'},{t:'chaek',king:'광해군'},{t:'chaek',king:'인조'}]},
+ {n:3,place:'주막',title:'흉년 든 주막에서 하룻밤',scene:'inn',item:'주먹밥',icon:'🍙',
+  intro:'날이 저물어 주막에 들었다. 흉년이라 먹을 것이 귀하다. 주모의 질문에 답할 때마다 주먹밥을 하나씩 얻는다.',
+  qs:[
+   {id:'3a',king:'효종',k:'mc',p:'효종(봉림대군)이 왕이 되기 전에 겪은 일은?',o:['청에서 인질 생활','일본에 표류','강화도로 유배','명에 사신으로 감'],a:0,
+    w:[null,'표류한 사람은 효종 때 조선에 온 네덜란드인 하멜이에요.','강화도로 유배된 사람은 광해군과 영창대군이에요.','효종이 끌려간 곳은 명이 아니라 청이에요.'],
+    ex:'봉림대군은 병자호란에 진 뒤 형 소현세자와 함께 청의 심양에 8년 동안 인질로 끌려갔어요. 형이 갑자기 세상을 떠나자 세자가 되어 왕위에 올랐어요.'},
+   {id:'3b',king:'효종',k:'mc',p:`효종의 ${B} 운동: 병자호란의 치욕을 씻으려 청 정벌을 준비함 (송시열, 이완)`,o:['북벌','탕평','환국','예송'],a:0,
+    w:[null,'탕평은 영조의 정책이에요.','환국은 숙종의 정치예요.','예송은 효종이 죽은 뒤 현종 때 일어나요.'],
+    ex:'북벌은 청을 쳐서 병자호란의 치욕을 씻자는 운동이에요. 송시열이 명분을, 이완이 군대 훈련을 맡았어요. 하지만 청이 너무 강했고, 효종이 세상을 떠나면서 실행되지 못했어요.'},
+   {id:'3c',king:'효종',k:'mc',p:'효종 때 나선 정벌에서 조선 조총 부대가 맞서 싸운 상대는?',o:['러시아','청','일본','명'],a:0,
+    w:[null,'오히려 청의 요청으로 군대를 보냈어요.','나선은 일본이 아니에요. 어느 나라 이름을 한자로 옮긴 거예요.','명은 이때 이미 청에 망했어요.'],
+    ex:'나선은 러시아를 한자로 옮긴 이름이에요. 청이 만주 북쪽에서 러시아와 부딪히자 조선에 조총 부대를 보내 달라고 했고, 조선군은 두 번 모두 이겼어요. 청을 치려고 키운 군대가 청을 도운 셈이에요.'},
+   {id:'3d',king:'효종',k:'mc',p:'다음 중 효종 때 있었던 일이 아닌 것은?',o:['나선 정벌','하멜 표류','대동법 확대','환국 정치'],a:3,
+    w:['나선 정벌은 효종 때가 맞아요.','하멜 표류(1653)도 효종 때가 맞아요.','효종 때 충청·전라도까지 대동법이 확대됐어요.',null],
+    ex:'환국 정치는 숙종 때예요. 효종 때는 북벌, 나선 정벌, 대동법 확대, 하멜 표류가 있었어요.'},
+   {t:'yesong'},
+   {id:'3e',king:'현종',k:'mc',p:'예송은 누가 상복을 입는 기간을 두고 벌어진 논쟁일까?',o:['자의대비','인목대비','장희빈','사도세자'],a:0,
+    w:[null,'인목대비는 광해군 때 서궁에 갇힌 선조의 왕비예요.','장희빈은 숙종의 후궁이에요.','사도세자는 영조의 아들이에요.'],
+    ex:'상복을 입는 사람은 인조의 두 번째 왕비 자의대비예요. 효종에게는 새어머니인데, 사실 효종보다 다섯 살 어렸어요.'},
+   {id:'3f',king:'현종',k:'multi',p:'1차 예송 (1659, 효종 사망): 각 붕당의 주장과 승자는?',rows:[{l:'서인',o:['1년','3년'],a:0,h:'서인은 효종을 "둘째 아들"로 봤어요.'},{l:'남인',o:['1년','3년'],a:1,h:'남인은 효종을 "왕위를 이은 맏아들"처럼 봤어요.'},{l:'승리',o:['서인','남인'],a:0,h:'1차 예송 뒤에도 조정의 중심은 그대로였어요.'}],
+    ex:'서인: 효종은 둘째 아들이니 보통 집안 예법대로 1년. 남인: 왕위를 이었으니 맏아들처럼 3년. 서인의 주장이 받아들여졌어요.'},
+   {id:'3g',king:'현종',k:'multi',p:'2차 예송 (1674, 효종비 사망): 각 붕당의 주장과 승자는?',rows:[{l:'서인',o:['9개월','1년'],a:0,h:'서인은 효종비를 "둘째 며느리"로 봤어요.'},{l:'남인',o:['9개월','1년'],a:1,h:'남인은 효종비를 "왕비, 곧 맏며느리"처럼 봤어요.'},{l:'승리',o:['서인','남인'],a:1,h:'이번에는 결과가 뒤집혔어요.'}],
+    ex:'서인: 둘째 며느리이니 9개월. 남인: 왕비이니 맏며느리처럼 1년. 이번에는 남인이 이겼고, 그해 현종이 세상을 떠나 숙종이 즉위해요.'}
+  ],
+  after:[{t:'story',key:'현종'},{t:'chaek',king:'효종'}]},
+ {n:4,place:'한양 도성 문',title:'붕당 싸움을 뚫고 도성에 들어가라',scene:'gate',item:'호패',icon:'🪪',
+  intro:'드디어 한양 도성의 남쪽 문, 숭례문! 그런데 문 앞에서 서인 선비와 남인 선비가 다투고 있다. 문지기가 묻는다. "그대는 어느 편이오?"',
+  pre:[{t:'faction'}],
+  qs:[
+   {id:'4a',king:'숙종',k:'mc',p:`숙종의 ${B} 정치: 왕권 강화를 위해 집권 붕당을 3차례 급격히 교체함`,o:['환국','탕평','예송','북벌'],a:0,
+    w:[null,'탕평은 붕당을 고르게 쓰는 영조의 정책으로, 오히려 반대 개념이에요.','예송은 현종 때 상복 논쟁이에요.','북벌은 효종 때예요.'],
+    ex:'숙종은 세 번의 환국으로 정권을 맡은 붕당을 갑자기 바꿨어요. 왕권은 강해졌지만, 진 붕당 사람들은 죽거나 귀양을 가서 붕당끼리 원수가 되었어요.'},
+   {id:'4b',king:'숙종',k:'multi',p:'숙종 때 각 환국 뒤 정권을 잡은 붕당은?',rows:[{l:'경신환국 (역모 고발)',o:['서인','남인'],a:0,h:'역모 고발로 남인이 쫓겨났어요.'},{l:'기사환국 (장희빈)',o:['서인','남인'],a:1,h:'장희빈의 아들을 원자로 정하는 데 반대한 붕당이 쫓겨났어요.'},{l:'갑술환국 (인현왕후)',o:['서인','남인'],a:0,h:'인현왕후를 다시 왕비로 세우려던 붕당이 돌아왔어요.'}],
+    ex:'경신환국(1680) 서인 → 기사환국(1689) 남인 → 갑술환국(1694) 서인. 갑술환국 뒤 남인은 다시는 정권을 잡지 못했어요.'},
+   {id:'4c',king:'숙종',k:'mc',p:'숙종 때 환국의 결과로 옳지 않은 것은?',o:['붕당 공존이 무너짐','남인이 몰락함','서인이 노론과 소론으로 나뉨','북인이 다시 정권을 잡음'],a:3,
+    w:['붕당 공존이 무너진 건 환국의 결과가 맞아요.','남인이 몰락한 것도 환국의 결과가 맞아요.','서인이 노론·소론으로 나뉜 것도 환국 무렵의 일이 맞아요.',null],
+    ex:'북인은 인조반정 때 이미 몰락했어요. 환국의 결과는 붕당 공존 붕괴, 남인 몰락, 서인의 노론·소론 분화예요.'},
+   {id:'4d',king:'숙종',k:'mc',p:`숙종 때 ${B} 전국 실시: 광해군 때 경기도에서 시작한 제도가 100년 만에 전국으로`,o:['대동법','균역법','노비종모법','탕평책'],a:0,
+    w:[null,'균역법은 영조 때예요.','노비종모법은 영조 때 확정돼요.','탕평책은 영조의 정책이에요.'],
+    ex:'광해군 때 경기도에서 시작한 대동법이 숙종 때(1708) 황해도까지 실시되며 100년 만에 전국으로 퍼졌어요. 땅 많은 양반의 반대로 이렇게 오래 걸렸어요.'},
+   {id:'4e',king:'숙종',k:'mc',p:`숙종 때 ${B} 전국 유통: 전국에서 쓰인 화폐`,o:['상평통보','대동법','탕평비','5군영'],a:0,
+    w:[null,'대동법은 세금 제도예요. 화폐가 아니에요.','탕평비는 영조가 세운 비석이에요.','5군영은 군대예요.'],
+    ex:'상평통보는 인조 때 처음 만들었지만 널리 쓰이지 못했어요. 숙종 때 나라의 공식 화폐로 전국에 유통되면서, 물건을 사고파는 상업이 크게 발달했어요.',after:['coin']},
+   {id:'4f',king:'숙종',k:'mc',p:'숙종 때 완성된 5군영은 어떤 역할을 했을까?',o:['수도와 외곽 방위','국경 무역 관리','왕실 재산 관리','지방 학교 운영'],a:0,
+    w:[null,'5군영은 군대예요. 무역을 맡지 않았어요.','5군영은 군대예요. 왕실 살림을 맡지 않았어요.','5군영은 군대예요. 학교를 운영하지 않았어요.'],
+    ex:'5군영은 수도 한양과 그 바깥을 지킨 중앙 군대예요. 임진왜란 때 만든 훈련도감부터 하나씩 생겨, 숙종 때 금위영을 두면서 다섯 개가 모두 갖춰졌어요.'},
+   {id:'4g',king:'숙종',k:'mc',p:'숙종 때 세운 백두산정계비는 훗날 지도 속 어느 지역을 둘러싼 다툼의 근거가 되었을까?',pre:['gando'],o:['간도','독도','대마도','강화도'],a:0,
+    w:[null,'독도는 숙종 때 안용복과 관련 있어요.','대마도는 일본과 관련된 섬이에요.','강화도는 정묘호란 때 인조가 피란한 곳이에요.'],
+    ex:'백두산정계비(1712)는 조선과 청이 국경을 정한 비석이에요. 비문의 "토문강"을 두만강으로 보면 간도는 청 땅, 그보다 북쪽 강으로 보면 조선 땅이 돼요. 그래서 훗날 간도가 누구 땅인지 다툼의 근거가 되었어요.'},
+   {id:'4h',king:'숙종',k:'mc',p:'숙종 때 일본에 건너가 울릉도와 독도가 조선 땅임을 주장한 사람은?',o:['안용복','강홍립','이완','송시열'],a:0,
+    w:[null,'강홍립은 광해군 때 후금에 항복한 장수예요.','이완은 효종 때 북벌을 준비한 장수예요.','송시열은 서인의 큰 학자예요.'],
+    ex:'어부 안용복은 일본에 건너가 울릉도와 독도가 조선 땅임을 따졌어요. 그 뒤 일본은 자기 백성이 울릉도에 가지 못하게 했어요.'}
+  ],
+  after:[{t:'chaek',king:'숙종'}]},
+ {n:5,place:'성균관',title:'성균관에 시험 등록을 하라',scene:'school',item:'시지',icon:'📜',
+  intro:'도성 안 성균관에 도착했다. 은행나무 아래 명륜당에서 과거 답안지(시지)를 받으려면 문제를 풀어야 한다.',
+  pre:[{t:'talk',key:'경종'}],
+  qs:[
+   {id:'5a',king:'영조',k:'mc',p:'성균관에 있는 이 비각 안의 비석은? 영조가 붕당 싸움을 그치라는 뜻을 담아 세웠어요.',pre:['tang'],o:['탕평비','삼전도비','백두산정계비'],a:0,
+    w:[null,'삼전도비는 병자호란 뒤 청이 세우게 한 비석이에요.','백두산정계비는 숙종 때 청과 국경을 정한 비석이에요.'],
+    ex:'탕평비에는 "두루 어울리되 무리 짓지 말라"는 뜻이 새겨져 있어요. 미래의 관리가 될 성균관 유생들에게 붕당을 짓지 말라고 보여 주려 세웠어요.'},
+   {id:'5b',king:'영조',k:'mc',p:`영조의 탕평책: 탕평비 건립, 탕평파 등용, ${B} 정리, 이조전랑 권한 약화`,o:['서원','5군영','성균관','상평통보'],a:0,
+    w:[null,'5군영은 숙종 때 완성된 군대예요.','성균관은 탕평비를 세운 곳이에요. 정리하지 않았어요.','상평통보는 화폐예요.'],
+    ex:'서원은 원래 학문을 닦는 곳이었지만 붕당의 근거지가 되어 버려, 영조는 서원을 170여 곳이나 정리했어요. 이조전랑의 권한을 줄인 것도 같은 이유예요. 바로 이 자리를 두고 동인과 서인이 처음 갈라졌거든요.'},
+   {id:'5c',king:'영조',k:'mc',p:'다음 중 영조의 탕평책 내용이 아닌 것은?',o:['탕평비 건립','탕평파 등용','이조전랑 권한 약화','집권 붕당 급격 교체'],a:3,
+    w:['탕평비 건립은 영조의 탕평책이 맞아요.','탕평파 등용도 영조의 탕평책이 맞아요.','이조전랑 권한 약화도 영조의 탕평책이 맞아요.',null],
+    ex:'집권 붕당을 급격히 바꾼 건 숙종의 환국이에요. 영조는 반대로 붕당을 고르게 쓰려 했어요.'},
+   {id:'5d',king:'영조',k:'mc',p:`영조의 ${B}: 군포를 2필에서 1필로 줄임`,o:['균역법','대동법','노비종모법','속대전'],a:0,
+    w:[null,'대동법은 공납을 쌀 등으로 내게 한 제도예요.','노비종모법은 신분에 관한 법이에요.','『속대전』은 법전이에요.'],
+    ex:'군대에 가는 대신 내던 군포를 2필에서 1필로 반이나 줄였어요. 모자란 나라 살림은 땅 주인에게 걷는 결작, 어장세·소금세 등으로 채웠어요.'},
+   {id:'5e',king:'영조',k:'mc',p:'영조 때 노비종모법이 시행되면, 아버지가 노비이고 어머니가 양인인 아이의 신분은?',o:['양인','노비'],a:0,
+    w:[null,'노비종모법은 "어머니" 신분을 따르는 법이에요.'],
+    ex:'어머니가 양인이니 아이도 양인이에요. 이전에는 부모 중 한 명만 노비여도 자식이 노비가 되었어요. 양인이 늘어나 군포를 낼 사람이 많아졌어요.'},
+   {id:'5f',king:'영조',k:'mc',p:'영조 때 편찬한 법전은?',o:['속대전','동의보감','하멜표류기','탕평비'],a:0,
+    w:[null,'『동의보감』은 광해군 때 간행된 의학책이에요.','『하멜표류기』는 하멜이 쓴 기록이에요.','탕평비는 비석이에요.'],
+    ex:'『속대전』은 『경국대전』 이후 바뀐 법을 모아 정리한 법전이에요. 달라진 조선 후기 사회에 맞게 법을 새로 묶었어요.'},
+   {id:'5g',king:'영조',k:'mc',p:'영조 때 임오화변(1762)으로 세상을 떠난 사람은?',o:['사도세자','소현세자','영창대군','봉림대군'],a:0,
+    w:[null,'소현세자는 인조의 맏아들로, 청에서 돌아온 뒤 갑자기 세상을 떠났어요.','영창대군은 광해군 때 죽임을 당했어요(폐모살제의 "살제").','봉림대군은 왕이 된 효종이에요.'],
+    ex:'1762년 영조는 아들 사도세자를 뒤주에 가두었고, 세자는 8일 만에 세상을 떠났어요. 이 일을 지켜본 10살 손자가 훗날의 정조예요.'}
+  ],
+  after:[{t:'chaek',king:'영조'}]},
+ {n:6,place:'궁궐',title:'임금 앞에서 전시를 치르라',scene:'palace',item:'전시',icon:'🏯',exam:true,
+  intro:'마침내 궁궐! 임금 앞에서 치르는 마지막 시험, 전시다. 수능처럼 문제마다 한 번만 답할 수 있다. 점수는 두 배!',
+  qs:[
+   {id:'6a',k:'mc',pts:2,q:'다음 자료의 (가) 왕 재위 기간에 있었던 사실로 옳은 것은?',src:'<img src="img/p_dongui.jpg" alt="동의보감 책 사진"><p>이 책은 허준이 완성한 의학서로, 임진왜란 이후 <b>(가)</b> 왕 때 간행되었다. 우리 실정에 맞는 치료법을 정리하였으며, 유네스코 세계 기록 유산으로 등재되었다.</p>',o:['균역법을 시행하였다.','나선 정벌을 단행하였다.','강홍립을 파병하였다.','탕평비를 건립하였다.','환국으로 집권 붕당을 교체하였다.'],a:2,ex:'동의보감 간행 → 광해군. 광해군은 강홍립을 보내 중립외교를 폈어요. ①④는 영조, ②는 효종, ⑤는 숙종이에요.'},
+   {id:'6b',k:'mc',pts:3,q:'다음 비석이 세워지게 된 전쟁 중에 있었던 사실로 옳은 것은?',src:'<img src="img/p_samjeondo.jpg" alt="삼전도비 사진" style="max-height:300px"><p>청 태종의 요구로 세워진 비석으로, 청 황제의 공덕을 칭송하는 내용이 새겨져 있다. 지금은 서울 송파구에 있다.</p>',o:['강홍립이 파견되었다.','인조가 남한산성으로 피난하였다.','조선과 후금이 형제 관계를 맺었다.','조총 부대가 나선 정벌에 나섰다.','이괄이 반란을 일으켰다.'],a:1,ex:'삼전도비 → 병자호란. ①은 광해군, ③은 정묘호란, ④는 효종, ⑤는 병자호란 전인 1624년이에요.'},
+   {id:'6c',k:'mc',pts:3,q:'다음 사건이 일어난 왕 재위 기간의 사실로 옳은 것은?',src:'<p>왕이 후궁 장씨가 낳은 아들을 원자로 정하려 하자, 송시열이 상소를 올려 반대하였다. 크게 노한 왕은 송시열을 귀양 보냈다. 이 일로 서인이 조정에서 물러나고 남인이 다시 정권을 잡았다.</p>',o:['균역법이 시행되었다.','북벌 운동이 추진되었다.','대동법이 전국으로 확대 실시되었다.','명과 후금 사이에서 중립외교가 추진되었다.','탕평비가 세워졌다.'],a:2,ex:'장희빈 아들 원자 책봉 → 기사환국 → 숙종. ①⑤는 영조, ②는 효종, ④는 광해군이에요.'},
+   {id:'6d',k:'mc',pts:2,q:'다음 비석을 세운 왕의 정책으로 옳은 것은?',src:'<img src="img/p_tangpyeong.jpg" alt="탕평비각 사진"><p>"두루 어울리되 무리 짓지 않는 것이 군자의 공평한 마음이요, 무리 짓고 두루 어울리지 못하는 것은 소인의 사사로운 생각이다."<br>— 성균관에 세운 비석에 새긴 글</p>',o:['균역법을 시행하였다.','5군영을 완성하였다.','북벌을 추진하였다.','중립외교를 펼쳤다.','대동법을 경기도에서 처음 실시하였다.'],a:0,ex:'탕평비 → 영조. ②는 숙종, ③은 효종, ④⑤는 광해군이에요.'}
+  ]}
+];
+const GATE_Q=STAGES.filter(s=>!s.exam).reduce((n,s)=>n+s.qs.filter(q=>q.id).length,0);
+const EXAM_PTS=STAGES[5].qs.reduce((n,q)=>n+q.pts,0);
+const qsOf=s=>s.qs.filter(q=>q.id);
+
+const G='공(잘한 일)',X='과(잘못한 일)';
+const CHAEK={
+ 광해군:{q:'광해군은 군으로 남을 만한가, 다시 왕으로 높일 만한가?',cards:['동의보감 간행','대동법 실시','중립외교','폐모살제'],v:['군으로 남을 만했다','왕으로 다시 높일 만하다']},
+ 인조:{q:'인조가 한 일을 공과 과로 나눠 따져 보라.',cards:['친명배금 정책','정묘호란·병자호란','삼전도의 굴욕']},
+ 효종:{q:'효종이 한 일을 공과 과로 나눠 따져 보라.',cards:['북벌 운동','나선 정벌','대동법 확대']},
+ 숙종:{q:'숙종이 한 일을 공과 과로 나눠 따져 보라.',cards:['환국으로 왕권 강화','붕당 공존 붕괴','대동법 전국 실시','백두산정계비·안용복']},
+ 영조:{q:'영조가 한 일을 공과 과로 나눠 따져 보라.',cards:['탕평책','균역법','노비종모법','임오화변']}
+};
+const V3=[G+'이 더 크다',X+'가 더 크다','팽팽하다'];
+const STORY={현종:{who:'주모가 들려주는 현종 이야기',body:`<p>"현종 임금 때 이야기 좀 들어 보시게. 효종 임금이 둘째 아들이라 상복을 얼마나 입느냐로 서인과 남인이 두 번이나 크게 다퉜지. <b>예송</b>이라고들 하더군."</p><ul><li>1차 예송(1659): 서인 승리</li><li>2차 예송(1674): 남인 승리</li></ul><p>"그뿐인가. <b>경신 대기근(1670~1671)</b> 때는 가뭄에 냉해에 돌림병까지 겹쳐 역대 가장 큰 피해가 났다네. 지금 주먹밥이 귀한 것도 이해하시게나."</p>`}};
+const TALK={경종:{who:'성균관 유생과의 대화',open:'"숙종 임금 다음 임금은 경종이셨소. 재위는 1720년부터 1724년까지 겨우 4년으로 짧았지. 그런데 경종 임금의 어머니가 누구인지 아시오?"',o:['장희빈','인현왕후','인목대비'],a:0,
+ w:['','"아니오. 인현왕후는 숙종의 왕비였지만 경종을 낳지는 않았소."','"아니오. 인목대비는 훨씬 앞선 선조의 왕비요. 광해군 때 서궁에 갇혔지."'],
+ right:'"그렇소! 경종 임금은 <b>장희빈의 아들</b>이오. 경종 때는 <b>소론</b>이 경종을, <b>노론</b>이 동생 연잉군(지금의 영조 임금)을 지지하며 크게 맞섰소. 노론이 화를 입은 이 일을 <b>신임사화</b>라 하지. 그래서 영조 임금께서 붕당 싸움을 그치라고 탕평을 외치시는 게요."'}};
+
+/* 붕당 여정 */
+const FJ={
+ start:{yr:'선조',p:'선조 때, 관리를 추천하는 요직 <b>이조전랑</b> 자리를 두고 사림이 둘로 갈렸소.<br>· <b>김효원</b>을 따르는 젊은 사림: 김효원의 집이 한양 <b>동쪽</b>에 있어 <b>동인</b><br>· <b>심의겸</b>을 따르는 선배 사림: 심의겸의 집이 한양 <b>서쪽</b>에 있어 <b>서인</b><br>그대는 어느 편에 서겠소?',o:[['김효원 편 (동인)','동인'],['심의겸 편 (서인)','서인']]},
+ 동인:{yr:'선조',p:'동인이 된 그대. 서인의 우두머리 정철이 큰 잘못을 저질러 쫓겨났소. 정철을 어떻게 다룰까?',o:[['세게 벌해야 한다','북인'],['너그럽게 넘어가자','남인']]},
+ 북인:{yr:'광해군~인조',p:'강경한 <b>북인</b>! 광해군 때 북인(대북)이 정권을 잡았소. 그러나 <b>인조반정</b>으로 북인은 몰락하고 말았소. 남은 그대는 같은 동인 뿌리인 남인과 함께하겠소?',o:[['남인과 함께하겠소','남인*']]},
+ 예송:{yr:'현종',p:'현종 때 <b>예송</b>이 벌어졌소! 효종이 세상을 떠났는데, 새어머니 자의대비는 상복을 몇 년 입어야 하오? 그대 붕당의 주장을 골라 보시오.',o:[['1년: 효종은 둘째 아들이니','1년'],['3년: 왕위를 이었으니 맏아들처럼','3년']]},
+ 환국남:{yr:'숙종',p:'숙종의 <b>환국</b>이 시작되었소. 남인은 기사환국 때 잠시 정권을 잡았지만, <b>갑술환국</b> 뒤 몰락하고 말았소. 조정은 서인 차지가 되었고, 서인은 다시 노론과 소론으로 갈라졌소.',o:[['결과 보기','남인끝']]},
+ 환국서:{yr:'숙종',p:'숙종의 <b>환국</b>으로 서인이 다시 정권을 잡고 남인은 몰락했소. 그런데 몰락한 남인을 어떻게 다룰지를 두고 서인 안에서 의견이 갈렸소. 그대는?',o:[['세게 벌해야 한다','노론'],['너그럽게 넘어가자','소론']]},
+ res:{남인:'온건한 <b>남인</b>! 서인과 함께 조정에 있으며 예송에서 맞섰지만, 숙종의 환국 뒤 몰락했소. 그 뒤 서인은 노론과 소론으로 갈라져 경종·영조 때까지 맞섰소.',노론:'강경한 <b>노론</b>! 경종 때 신임사화로 화를 입었지만, 영조를 지지하며 오래 힘을 가졌소.',소론:'온건한 <b>소론</b>! 경종을 지지하며 노론과 맞섰소. 영조 임금은 이 다툼을 누르려 탕평책을 폈소.'}
+};
+const TREE={
+ 동인:'선조 때 이조전랑 자리를 두고 김효원을 따른 젊은 사림. 김효원의 집이 동쪽이라 동인이에요. 다시 북인과 남인으로 갈라져요.',
+ 서인:'선조 때 심의겸을 따른 선배 사림. 심의겸의 집이 서쪽이라 서인이에요. 인조반정을 이끌어 인조~현종 때 중심 세력이 돼요.',
+ 북인:'동인 중 강경파. 광해군 때 정권을 잡았지만 인조반정으로 몰락해요. 그래서 줄기가 광해군에서 끊겨요.',
+ 남인:'동인 중 온건파. 서인과 함께 조정에 있으며 예송에서 맞섰고, 숙종의 환국 뒤 몰락해요.',
+ 예송:'현종 때 자의대비의 상복 기간을 두고 서인과 남인이 두 번 다퉜어요. 1차는 서인, 2차는 남인이 이겼어요.',
+ 환국:'숙종이 집권 붕당을 세 번 급격히 바꿨어요. 붕당 공존이 무너지고 남인이 몰락해요.',
+ 노론:'서인 중 강경파. 영조를 지지했어요.',
+ 소론:'서인 중 온건파. 경종을 지지했어요.'
+};
+
+/* ---------- 상태 ---------- */
+const fresh=()=>({id:'',name:'',role:'진사',started:false,cleared:[],step:{},first:{},tried:{},chaek:{},faction:'',fpath:[],exam:{}});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')st=Object.assign(fresh(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const title=()=>`${st.name||'○○○'} ${st.role}`;
+const robe=()=>st.role==='생원'?'#d6ecd0':'#d6e6f2';
+
+const score=()=>{let g=0;STAGES.forEach(s=>{if(!s.exam)qsOf(s).forEach(q=>{if(st.first[q.id])g++})});
+ let e=0;STAGES[5].qs.forEach(q=>{if(st.exam[q.id]===q.a)e+=q.pts});
+ const max=GATE_Q+EXAM_PTS;return{g,e,max,pct:Math.round(100*(g+e)/max)}};
+const RANKS=[['장원 급제',90,'홍패 + 어사화'],['갑과 급제',80,'홍패'],['을과 급제',70,'홍패'],['병과 급제',60,'홍패'],['낙방',0,'3년 뒤 다시 도전']];
+const rankOf=p=>RANKS.find(r=>p>=r[1])[0];
+
+/* ---------- 장면 (실제 사진 + 꼬마 선비) ---------- */
+const sbAt=(x,y,h,extra='',cls='walker')=>{const s=h/92;return `<g class="${cls}" style="transform:translate(${(x-30*s).toFixed(1)}px,${(y-92*s).toFixed(1)}px) scale(${s.toFixed(3)})"><use href="#sb" width="60" height="92" style="--robe:${robe()}"/>${extra}</g>`};
+const lerp=(pts,t)=>{t=Math.max(0,Math.min(1,t));const k=t*(pts.length-1),i=Math.min(pts.length-2,Math.floor(k)),r=k-i;return pts[i].map((v,j)=>v+(pts[i+1][j]-v)*r)};
+const bg=f=>`<image href="img/bg/${f}.jpg" width="800" height="400" preserveAspectRatio="xMidYMid slice"/>`;
+const SCENES={
+ pass(p,n,c){const path=[[650,398,120],[600,335,86],[548,282,60],[505,246,42],[470,220,30]];const [x,y,h]=lerp(path,p);
+  const tor=Array.from({length:n},(_,i)=>{const [tx,ty,th]=lerp(path,(i+.5)/n);return [tx+th*.75,ty,th*.7]});
+  return bg('pass')+tor.map(([a,b,s],i)=>`<g transform="translate(${(a-s*.17).toFixed(1)},${(b-s).toFixed(1)}) scale(${(s/60).toFixed(3)})"><use href="#torch" width="20" height="60"/>${i<c?'<use href="#flame" width="20" height="60"/>':''}</g>`).join('')+
+  `<g class="walker" style="transform:translate(${(615+p*200).toFixed(0)}px,${(205-p*45).toFixed(0)}px) scale(${(1-p*.4).toFixed(2)})" opacity="${p>=1?0:1}"><image href="img/bg/tiger.png" width="135" height="180"/>${p>.4?'<text x="104" y="16" font-size="32">💦</text>':''}</g>`+sbAt(x,y,h)},
+ river(p){const bx=70+p*400;
+  return bg('river')+`<g class="walker" style="transform:translate(${bx}px,88px)"><path d="M0 30h120l-16 22H14z" fill="#7a4e26" stroke="#3f2810" stroke-width="2"/><path d="M8 34h104" stroke="#a87a46" stroke-width="3"/>
+   <use href="#sb" x="34" y="-40" width="46" height="71" style="--robe:${robe()}"/><path d="M86 8 124 56" stroke="#5a3a1e" stroke-width="4" stroke-linecap="round"/><ellipse cx="125" cy="58" rx="8" ry="3.5" fill="#5a3a1e" transform="rotate(50 125 58)"/>
+   <path d="M-10 54q20 6 40 0t40 0 40 0 40 0" stroke="#e8f3f8" stroke-width="2" fill="none" opacity=".8"/></g>
+   <g transform="translate(16,350)"><rect x="0" y="0" width="140" height="34" rx="8" fill="#fffdf7e6"/><text x="70" y="23" text-anchor="middle" font-family="Jua" font-size="17" fill="#3a2a1a">한강 · 송파 나루</text></g>`},
+ inn(p,n,c){const [x]=lerp([[50],[330]],p);
+  return bg('inn')+`<g transform="translate(560,318)"><rect x="0" y="40" width="220" height="16" fill="#8a5a2b" stroke="#4a2e14"/><rect x="12" y="56" width="10" height="26" fill="#5c3a1c"/><rect x="198" y="56" width="10" height="26" fill="#5c3a1c"/>
+   <rect x="20" y="30" width="${Math.max(70,c*26+24)}" height="12" rx="4" fill="#4a2e14"/>${Array.from({length:c},(_,i)=>`<use href="#rice" x="${28+i*26}" y="8" width="24" height="24"/>`).join('')}</g>`+sbAt(x,398,118)},
+ gate(p){const path=[[60,398,120],[180,360,95],[260,328,74],[312,304,58]];const [x,y,h]=lerp(path,p);
+  return bg('gate')+`<g transform="translate(470,262)"><use href="#sb" width="62" height="95" style="--robe:#f4c48a"/><text x="31" y="-6" font-size="16" text-anchor="middle" font-family="Jua" fill="#7a3a10" stroke="#fff" stroke-width="3" paint-order="stroke">서인</text></g>
+   <g transform="translate(540,262)"><use href="#sb" width="62" height="95" style="--robe:#a9d29b"/><text x="31" y="-6" font-size="16" text-anchor="middle" font-family="Jua" fill="#1f5a2a" stroke="#fff" stroke-width="3" paint-order="stroke">남인</text></g>
+   ${p>=1?'':'<text x="532" y="250" font-size="30" text-anchor="middle">💢</text>'}`+sbAt(x,y,h,'',p>=1?'walker':'walker')},
+ school(p,n,c){const [x]=lerp([[50],[360]],p);
+  return bg('school')+`<g transform="translate(600,330)">${Array.from({length:c},(_,i)=>`<g transform="translate(${(i%4)*40},${-Math.floor(i/4)*16})"><rect width="36" height="12" rx="6" fill="#fffaf0" stroke="#b9a479"/><rect x="14" width="8" height="12" fill="#c8402a"/></g>`).join('')}</g>`+sbAt(x,398,118)},
+ palace(p,n,c,done){return bg('palace')+`<rect y="330" width="800" height="70" fill="url(#fadeB)"/><defs><linearGradient id="fadeB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>`+sbAt(400,398,120,done?'<use href="#flower" x="30" y="-24" width="28" height="42"/>':'')}
+};
+let sceneT=0,lastKey=0;
+const solved=q=>q.id&&(st.exam[q.id]!==undefined||(st.tried[q.id]&&st.tried[q.id].ok));
+const drawScene=(s,ctx)=>{const qs=qsOf(s),n=qs.length,c=qs.filter(solved).length,done=ctx==='done',p=done?1:(n?c/n:0);
+ const prog=s.exam?`${c} / ${n} 문항`:`${s.icon} ${s.item} ${c} / ${n}`;
+ const inner=SCENES[s.scene](p,n,c,done),box=$('#sceneBox'),cur=box.querySelector('svg');
+ const full=()=>{box.innerHTML=`<svg class="scene" viewBox="0 0 800 400" role="img" aria-label="${esc(s.place)} 장면">${inner}</svg><span class="tag">관문 ${s.n} · ${esc(s.place)}</span><span class="item">${prog}</span>`;box.dataset.sig=inner};
+ clearTimeout(sceneT);
+ if(cur&&lastKey===s.n&&box.dataset.sig!==inner){const tmp=document.createElement('div');tmp.innerHTML=`<svg>${inner}</svg>`;const nw=$$('.walker',tmp),cw=$$('.walker',cur);
+  if(nw.length===cw.length&&cw.length){cw.forEach((w,i)=>{w.style.transform=nw[i].style.transform;const o=nw[i].getAttribute('opacity');if(o!==null)w.setAttribute('opacity',o)});const it=box.querySelector('.item');if(it)it.textContent=prog;sceneT=setTimeout(full,950);lastKey=s.n;return}}
+ full();lastKey=s.n};
+
+/* ---------- 화면 ---------- */
+const show=id=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('#toMap').hidden=!(id==='play'||id==='result');window.scrollTo(0,0);bag()};
+const bag=()=>{$('#who').textContent=st.started?title():'대과 급제의 길';
+ $('#bag').innerHTML=st.started?STAGES.filter(s=>!s.exam).map(s=>`<span title="${s.place}">${st.cleared.includes(s.n)?s.icon:'·'} ${s.item}</span>`).join(''):''};
+
+const fid=$('#fid'),fname=$('#fname');
+const syncIntro=()=>{fid.value=st.id;fname.value=st.name;$$('.bp').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.r===st.role);b.querySelector('.nm').textContent=st.name||''});
+ const u=$('#introSb');if(u)u.style.setProperty('--robe',robe());
+ $('#nextA').textContent=st.started?'이어서 과거길 가기 ▶':'응시 원서 내기 ▶'};
+$$('.bp').forEach(b=>b.onclick=()=>{st.role=b.dataset.r;save();syncIntro()});
+fname.oninput=()=>{st.name=fname.value.trim();save();$$('.bp .nm').forEach(n=>n.textContent=st.name)};
+fid.oninput=()=>{st.id=fid.value.trim();save()};
+const TEASE=[['문경새재','pass','호랑이가 출몰한다는 소문이…'],['송파 나루','river','인조가 항복한 삼전도가 바로 옆!'],['주막','inn','흉년이라 주먹밥이 귀하다는데…'],['한양 도성 문','gate','문 앞에서 서인과 남인이 싸우는 중!'],['성균관','school','탕평비 앞에서 시험 등록'],['궁궐','palace','임금 앞에서 치르는 마지막 전시']];
+const renderIntroB=()=>{const P=[[170,120],[500,120],[830,120],[830,360],[500,360],[170,360]];
+ const road='M170 120 L500 120 L830 120 C960 120 960 360 830 360 L500 360 L170 360';
+ const steps=[['낙방','60% 미만'],['병과 급제','60%'],['을과 급제','70%'],['갑과 급제','80%'],['장원 급제','90%']];
+ $('#introB').innerHTML=`<div class="preview">
+  <h2>과거길 미리 보기</h2><p class="lead">${esc(title())}, 그대가 넘어야 할 여섯 관문이오.</p>
+  <div class="mapscroll"><svg viewBox="0 0 1000 480" role="img" aria-label="여섯 관문을 지나는 과거길 지도">
+   <defs><clipPath id="thc"><rect x="-110" y="-62" width="220" height="124" rx="12"/></clipPath></defs>
+   <path d="${road}" fill="none" stroke="#c9a96b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+   <path d="${road}" fill="none" stroke="#8a6a3a" stroke-width="4" stroke-dasharray="3 14" stroke-linecap="round"/>
+   ${TEASE.map(([nm,img,t],i)=>{const [x,y]=P[i];return `<g transform="translate(${x},${y})"><g class="pop" style="animation-delay:${.5+i*.55}s;transform-origin:0 0">
+    <rect x="-114" y="-66" width="228" height="132" rx="14" fill="#fffdf6" stroke="#c9b48a" stroke-width="2"/>
+    <image href="img/bg/${img}.jpg" x="-110" y="-62" width="220" height="124" preserveAspectRatio="xMidYMid slice" clip-path="url(#thc)"/>
+    <circle cx="-96" cy="-48" r="20" fill="#c8402a" stroke="#fff" stroke-width="3"/><text x="-96" y="-41" text-anchor="middle" font-family="Jua" font-size="20" fill="#fff">${i+1}</text>
+    <text x="0" y="90" text-anchor="middle" font-family="Jua" font-size="22" fill="#3a2a1a">${nm}</text>
+    <text x="0" y="114" text-anchor="middle" font-family="Gowun Dodum" font-size="15" fill="#7a5a3a">${t}</text></g></g>`}).join('')}
+   <g><use href="#sb" x="-28" y="-92" width="56" height="86" style="--robe:${robe()}"/>
+    <animateMotion dur="5.2s" begin="0.6s" fill="freeze" path="${road}" calcMode="linear"/></g>
+  </svg></div>
+  <div class="stairs"><h3>그대는 어디까지 오를 것인가?</h3><p style="text-align:center;margin:2px 0 6px;color:var(--sub)">급제 조건: 관문 문제를 <b>한 번에 맞힌 비율</b>과 전시 점수로 정해져요.</p>
+   <svg viewBox="0 0 1000 300" role="img" aria-label="낙방부터 장원 급제까지 등급 계단">
+    ${steps.map(([n,pc],i)=>{const x=40+i*186,h=70+i*42,y=290-h,top=i===4;return `<g class="pop" style="animation-delay:${3.6+i*.25}s"><rect x="${x}" y="${y}" width="180" height="${h}" rx="8" fill="${i===0?'#b8ad98':top?'#c8402a':'#1f6f5c'}" opacity="${i===0?1:.55+i*.1}"/>
+     <text x="${x+90}" y="${y+30}" text-anchor="middle" font-family="Jua" font-size="22" fill="#fff">${n}</text><text x="${x+90}" y="${y+54}" text-anchor="middle" font-family="Gowun Dodum" font-size="16" fill="#fff">${pc}${i?' 이상':''}</text>
+     ${i>0?`<rect x="${x+66}" y="${y-44}" width="48" height="34" rx="4" fill="#b5281c" stroke="#e8b23a" stroke-width="3"/><text x="${x+90}" y="${y-21}" text-anchor="middle" font-family="Noto Serif KR" font-size="14" fill="#ffd770">紅牌</text>`:`<text x="${x+150}" y="${y-14}" text-anchor="middle" font-size="26">😢</text>`}
+     ${top?`<use href="#flower" x="${x+120}" y="${y-50}" width="30" height="45"/>`:''}</g>`}).join('')}
+    <g class="bob"><use href="#sb" x="70" y="152" width="46" height="70" style="--robe:${robe()}"/></g>
+   </svg></div>
+  <div class="rules3"><div><b>① 관문 문제</b>문제를 풀어야 길이 열려요. 틀리면 설명을 보고 다시 도전!</div><div><b>② 책문 연습</b>관문을 넘으면 임금의 질문에 내 생각을 정리해요.</div><div><b>③ 마지막 전시</b>궁궐에서 치르는 수능형 문제. 한 번만 답할 수 있어요.</div></div>
+  <div class="nav"><button type="button" class="ghost" id="introBack">◀ 이전</button><button class="btn red" type="button" id="startBtn">과거길 떠나기</button></div>
+ </div>`;
+ $('#introBack').onclick=()=>introPage(false);
+ $('#startBtn').onclick=()=>{st.started=true;save();renderMap();show('map')}};
+const introPage=b=>{$('#introA').hidden=b;$('#introB').hidden=!b;if(b)renderIntroB();window.scrollTo(0,0)};
+$('#formA').onsubmit=e=>{e.preventDefault();if(!st.id||!st.name){$('#startMsg').textContent='학번과 이름을 먼저 적어 주시오.';return}
+ $('#startMsg').textContent='';if(st.started){renderMap();show('map')}else introPage(true)};
+
+/* ---------- 지도 ---------- */
+const NODES=[[90,300],[240,210],[370,300],[510,200],[640,290],[740,150]];
+const unlocked=n=>n===1||st.cleared.includes(n-1);
+const curStage=()=>{for(const s of STAGES)if(!st.cleared.includes(s.n))return s.n;return 7};
+const renderMap=()=>{const cur=curStage();const [cx,cy]=NODES[Math.min(cur,6)-1];
+ $('#mapfig').innerHTML=`<svg viewBox="0 0 820 380" role="img" aria-label="과거길 지도">
+  <rect width="820" height="380" fill="#f7efd9"/><path d="M0 380V310Q200 280 420 330T820 300V380z" fill="#cfe3c2"/><path d="M600 0Q700 90 820 60V0z" fill="#d7e7ee"/>
+  ${[[40,90],[150,60],[300,120],[430,70],[560,110]].map(([a,b])=>`<use href="#pine" x="${a}" y="${b}" width="34" height="60" opacity=".8"/>`).join('')}
+  <path d="M${NODES.map(q=>q.join(' ')).join(' L')}" fill="none" stroke="#c9a96b" stroke-width="12" stroke-dasharray="2 18" stroke-linecap="round"/>
+  ${STAGES.map((s,i)=>{const [x,y]=NODES[i],c=st.cleared.includes(s.n),u=unlocked(s.n);return `<g class="node${u?'':' lock'}" data-n="${s.n}" tabindex="${u?0:-1}" role="button" aria-label="관문 ${s.n} ${s.place}${c?' 통과':u?'':' 잠김'}">
+   <circle cx="${x}" cy="${y}" r="34" fill="${c?'#1f6f5c':u?'#c8402a':'#b8ad98'}" stroke="#fffdf7" stroke-width="5"/>
+   <text x="${x}" y="${y+9}" text-anchor="middle" font-size="26" font-family="Jua" fill="#fff">${c?'✓':u?s.n:'🔒'}</text>
+   <text x="${x}" y="${y+56}" text-anchor="middle" font-size="17" font-family="Jua" fill="#3a2e20">${s.place}</text></g>`}).join('')}
+  ${cur<=6?`<use class="bob" href="#sb" x="${cx-24}" y="${cy-112}" width="48" height="74" style="--robe:${robe()}"/>`:''}
+ </svg>`;
+ $('#legend').innerHTML=STAGES.map(s=>{const c=st.cleared.includes(s.n),u=unlocked(s.n);return `<button type="button" class="${c?'done':''} ${s.n===cur?'cur':''}" data-n="${s.n}" ${u?'':'disabled'}><img src="img/bg/${s.scene}.jpg" alt=""><b>${s.n}. ${s.place}</b><small>${s.title}</small><small>${c?'통과 ✓':u?'도전 가능':'잠김'}</small></button>`}).join('')+
+  (cur>6?`<button type="button" id="seeRes" class="done" style="padding:12px"><b>🏮 결과 보기</b><small>홍패와 책문 판정</small></button>`:'');
+ $$('#mapfig .node, #legend button[data-n]').forEach(el=>{const go=()=>{const n=+el.dataset.n;if(unlocked(n))enter(n)};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ const sr=$('#seeRes');if(sr)sr.onclick=()=>renderResult()};
+let resetArm=false;
+$('#resetBtn').onclick=()=>{if(!resetArm){resetArm=true;$('#resetMsg').textContent='모든 기록이 지워져요. 정말 처음부터 하려면 한 번 더 누르세요.';return}
+ resetArm=false;const keep={id:st.id,name:st.name,role:st.role};st=Object.assign(fresh(),keep);save();$('#resetMsg').textContent='';syncIntro();introPage(false);show('intro')};
+$('#toMap').onclick=()=>{renderMap();show('map')};
+
+/* ---------- 관문 진행 ---------- */
+let S=null,steps=[],si=0;
+const buildSteps=s=>[{t:'intro'},...(s.pre||[]),...s.qs.map(q=>q.id?{t:'q',q}:q),...(s.exam?[]:[{t:'pass'}]),...(s.after||[]),{t:'end'}];
+const enter=n=>{S=STAGES[n-1];steps=buildSteps(S);si=st.cleared.includes(n)?0:Math.min(st.step[n]||0,steps.length-1);show('play');run()};
+const go=()=>{si++;if(!st.cleared.includes(S.n)){st.step[S.n]=Math.max(st.step[S.n]||0,si);save()}run()};
+const back=()=>{if(si>0){si--;run()}};
+const navHTML=(right='')=>`<div class="nav">${si>0?'<button type="button" class="ghost" id="bk">◀ 이전</button>':'<span></span>'}<span id="nxw">${right}</span></div>`;
+const bindNav=()=>{const b=$('#bk');if(b)b.onclick=back;const n=$('#nx');if(n)n.onclick=go};
+const kick=q=>{const qs=qsOf(S),i=qs.indexOf(q);return `<div class="kicker"><span>${q.king?`<span class="king">${esc(q.king)}</span>`:''}관문 ${S.n} · ${esc(S.place)}</span><span class="dots">${qs.map((x,j)=>`<i class="${solved(x)?'f':''}"></i>`).join('')}</span></div>`};
+const run=()=>{const step=steps[si],lastQ=steps.map(x=>x.t).lastIndexOf('q');drawScene(S,si>lastQ&&!S.exam?'done':'');const box=$('#stepBox');
+ const T=step.t;
+ if(T==='intro'){box.innerHTML=`<div class="card story"><div class="kicker"><span>관문 ${S.n}</span></div><h2 style="font-size:30px;margin-bottom:8px">${esc(S.title)}</h2><p style="font-size:18px">${esc(S.intro)}</p>${navHTML('<button class="btn" id="nx">출발!</button>')}</div>`;bindNav();return}
+ if(T==='q')return S.exam?examQ(step.q,box):askQ(step.q,box);
+ if(T==='yesong')return yesong(box);
+ if(T==='pass'){box.innerHTML=`<div class="card pass"><div class="big">휴, 무사히 통과!</div><p style="font-size:18px">${S.icon} ${esc(S.item)}을(를) 모두 모았다. ${S.after?'이제 잠시 쉬며 <b>책문(논술 시험)</b> 연습을 해 보자.':''}</p>${navHTML('<button class="btn" id="nx">계속</button>')}</div>`;bindNav();return}
+ if(T==='chaekIntro'){box.innerHTML=`<div class="card story"><div class="kicker"><span>책문 연습 안내</span></div><h2 style="font-size:30px;margin-bottom:8px">책문(策問)이란?</h2>
+  <p style="font-size:18px">대과에서 임금이 나랏일에 대해 묻고, 선비가 근거를 들어 <b>자기 생각을 쓰는 논술 시험</b>이에요.</p>
+  <p style="font-size:18px">지금은 <b>책문 연습</b> 시간이에요. <b>정답은 없어요.</b> 왕이 한 일을 <b>${G}</b>과 <b>${X}</b>로 나눠 저울에 올려 보며 <b>내 생각을 정리해 보는 시간</b>이에요.</p>
+  <ol style="font-size:17px"><li>임금의 질문을 읽는다.</li><li>업적 카드마다 공인지 과인지 골라 저울에 올린다.</li><li>기울어진 저울을 보고 나의 판정을 내린다.</li></ol>${navHTML('<button class="btn" id="nx">책문 연습 시작</button>')}</div>`;bindNav();return}
+ if(T==='chaek')return chaek(step.king,box);
+ if(T==='story'){const d=STORY[step.key];box.innerHTML=`<div class="card story"><div class="kicker"><span>이야기 카드</span></div><h2 style="font-size:28px;margin-bottom:6px">${esc(d.who)}</h2>${d.body}${navHTML('<button class="btn" id="nx">고개를 끄덕인다</button>')}</div>`;bindNav();return}
+ if(T==='talk')return talk(step.key,box);
+ if(T==='faction')return faction(box);
+ if(T==='end'){if(!st.cleared.includes(S.n)){st.cleared.push(S.n);st.step[S.n]=0;save()}
+  if(S.exam){renderResult();return}
+  const nx=STAGES[S.n];box.innerHTML=`<div class="card pass"><div class="big">관문 ${S.n} 통과!</div><p style="font-size:18px">다음 길: <b>${esc(nx.place)}</b> · ${esc(nx.title)}</p>${navHTML('<button id="mp">지도 보기</button> <button class="btn" id="nx2">다음 관문으로</button>')}</div>`;
+  bindNav();$('#mp').onclick=()=>{renderMap();show('map')};$('#nx2').onclick=()=>enter(nx.n);bag()}
+};
+const mark=(q,ok)=>{const t=st.tried[q.id]||(st.tried[q.id]={wrong:false,ok:false});if(ok){t.ok=true;if(st.first[q.id]===undefined)st.first[q.id]=!t.wrong}else t.wrong=true;save()};
+const promptHTML=q=>`<p class="prompt">${esc(q.p).replace(esc(B),'<span class="blank">?</span>')}</p>${q.pre?fig(...q.pre):''}`;
+const okFB=q=>`<b>정답!</b>${esc(q.ex||'')}${q.after?fig(...q.after):''}`;
+const askQ=(q,box)=>{const was=solved(q);
+ const head=`<div class="card" id="qc">${kick(q)}${promptHTML(q)}`;
+ const tail=`<div class="fb" id="fb" aria-live="polite"></div>${navHTML(was?'<button class="btn" id="nx">다음</button>':'')}</div>`;
+ const win=()=>{mark(q,true);drawScene(S,'');const fb=$('#fb');fb.className='fb show ok';fb.innerHTML=okFB(q);$('#nxw').innerHTML='<button class="btn" id="nx">다음</button>';bindNav();$('#nx').focus();$$('.dots i',box).forEach((d,i)=>d.classList.toggle('f',solved(qsOf(S)[i])))};
+ const lose=html=>{mark(q,false);const fb=$('#fb');fb.className='fb show no';fb.innerHTML=html;const c=$('#qc');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')};
+ if(q.k==='mc'){const opts=shuf(q.o.map((t,i)=>({t,i})),q.id);
+  box.innerHTML=head+`<div class="opts ${q.o.length<=3?'one':''}">${opts.map(o=>`<button type="button" data-i="${o.i}">${esc(o.t)}</button>`).join('')}</div>`+tail;bindNav();
+  const bs=$$('.opts button',box);
+  if(was){bs.forEach(b=>{b.disabled=true;if(+b.dataset.i===q.a)b.classList.add('right')});const fb=$('#fb');fb.className='fb show ok';fb.innerHTML=okFB(q);return}
+  bs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===q.a){bs.forEach(x=>x.disabled=true);b.classList.add('right');win()}else{b.classList.add('wrong');b.disabled=true;lose(`<b>앗, 아니에요!</b>${esc((q.w&&q.w[i])||'다시 생각해 보세요.')} 다시 골라 보세요.`)}})}
+ else if(q.k==='order'){let pick=was?[...q.o]:[];
+  box.innerHTML=head+`<div class="pool">${shuf(q.o,q.id).map(t=>`<button type="button">${esc(t)}</button>`).join('')}</div><div class="slots" id="slots"></div><button type="button" id="rs">다시 놓기</button>`+tail;bindNav();
+  const pool=$$('.pool button',box);
+  const draw=bad=>{$('#slots').innerHTML=pick.length?pick.map((t,i)=>`<span class="${bad&&t!==q.o[i]?'bad':''}">${esc(t)}</span>`).join(''):'<em>여기에 순서대로 쌓여요</em>';pool.forEach(b=>b.classList.toggle('used',pick.includes(b.textContent)))};
+  draw();
+  if(was){pool.forEach(x=>x.disabled=true);$('#rs').disabled=true;const fb=$('#fb');fb.className='fb show ok';fb.innerHTML=okFB(q);return}
+  pool.forEach(b=>b.onclick=()=>{if(pick.includes(b.textContent))return;pick.push(b.textContent);draw();if(pick.length===q.o.length){const ok=pick.join('|')===q.o.join('|');draw(!ok);
+   if(ok){pool.forEach(x=>x.disabled=true);$('#rs').disabled=true;win()}else{const k=pick.findIndex((t,i)=>t!==q.o[i]);lose(`<b>순서가 달라요!</b>${k+1}번째 칸부터 어긋났어요. "${esc(pick[k])}"보다 먼저 일어난 일이 있어요. '다시 놓기'를 눌러 다시 쌓아 보세요.`)}}});
+  $('#rs').onclick=()=>{pick=[];draw();$('#fb').className='fb'}}
+ else if(q.k==='multi'){const sel={};if(was)q.rows.forEach((r,i)=>sel[i]=r.a);
+  box.innerHTML=head+q.rows.map((r,ri)=>`<div class="mrow${was?' good':''}" data-r="${ri}"><b>${esc(r.l)}</b><div class="ch">${r.o.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${sel[ri]===i}">${esc(t)}</button>`).join('')}</div><span class="hint">${esc(r.h||'')}</span></div>`).join('')+`<p style="text-align:right;margin:12px 0 0"><button class="btn" id="chk" disabled>확인</button></p>`+tail;bindNav();
+  if(was){$$('.mrow button',box).forEach(x=>x.disabled=true);const fb=$('#fb');fb.className='fb show ok';fb.innerHTML=okFB(q);return}
+  $$('.mrow',box).forEach(row=>{const ri=+row.dataset.r;$$('button',row).forEach(b=>b.onclick=()=>{sel[ri]=+b.dataset.i;$$('button',row).forEach(x=>x.setAttribute('aria-pressed',x===b));row.classList.remove('bad');$('#chk').disabled=Object.keys(sel).length<q.rows.length})});
+  $('#chk').onclick=()=>{let ok=true;$$('.mrow',box).forEach(row=>{const ri=+row.dataset.r,g=sel[ri]===q.rows[ri].a;row.classList.toggle('bad',!g);row.classList.toggle('good',g);if(!g)ok=false});
+   if(ok){$$('.mrow button',box).forEach(x=>x.disabled=true);$('#chk').disabled=true;win()}else lose('<b>앗, 빨간 줄이 틀렸어요!</b>줄 아래 힌트를 읽고 그 줄만 다시 골라 보세요.')}}
+};
+const yesong=box=>{box.innerHTML=`<div class="card story"><div class="kicker"><span class="king">현종</span><span>예송 미리 알기</span></div><h2 style="font-size:28px;margin-bottom:6px">예송, 누가 누구를 위해 상복을 입나?</h2>
+ <div class="fam"><span>인조 + <b>자의대비</b> (인조의 두 번째 왕비)</span>→<span>맏아들 소현세자 (먼저 죽음)</span><span><b>둘째 아들 효종</b> + 효종비</span></div>
+ <p>효종은 자의대비의 <b>둘째 아들</b>(새어머니와 아들 사이)이에요. 효종과 효종비가 차례로 죽자, 자의대비가 상복을 얼마나 입을지를 두고 서인과 남인이 맞섰어요.</p>
+ <table class="why"><thead><tr><th></th><th>서인 (왕도 보통 사람과 같은 예법)</th><th>남인 (왕은 특별하다)</th></tr></thead><tbody>
+  <tr><th>1차 (1659)<br>효종 사망</th><td><b>1년</b><br>효종은 둘째 아들이니 보통 집안 예법대로</td><td><b>3년</b><br>왕위를 이었으니 맏아들처럼</td></tr>
+  <tr><th>2차 (1674)<br>효종비 사망</th><td><b>9개월</b><br>둘째 며느리이니</td><td><b>1년</b><br>왕비이니 맏며느리처럼</td></tr>
+ </tbody></table><p>1차는 <b>서인</b>, 2차는 <b>남인</b>이 이겼어요. 이 표를 기억하고 문제를 풀어 보세요!</p>${navHTML('<button class="btn" id="nx">알겠어요</button>')}</div>`;bindNav()};
+const examQ=(q,box)=>{const idx=S.qs.indexOf(q),nums='①②③④⑤',done=st.exam[q.id]!==undefined;
+ box.innerHTML=`<div class="card exam"><div class="kicker"><span>관문 6 · 궁궐 전시</span><span class="dots">${S.qs.map(x=>`<i class="${st.exam[x.id]!==undefined?'f':''}"></i>`).join('')}</span></div><p class="q">${idx+1}. ${esc(q.q)} <em>[${q.pts}점]</em></p><div class="src">${q.src}</div><div class="opts one">${q.o.map((t,i)=>`<button type="button" data-i="${i}">${nums[i]} ${esc(t)}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div>${navHTML()}</div>`;bindNav();
+ const fin=()=>{const v=st.exam[q.id],ok=v===q.a;$$('.opts button',box).forEach(b=>{b.disabled=true;if(+b.dataset.i===q.a)b.classList.add('right');else if(+b.dataset.i===v)b.classList.add('wrong')});
+  const fb=$('#fb');fb.className='fb show '+(ok?'ok':'no');fb.innerHTML=`<b>${ok?'정답! +'+q.pts+'점':'아쉬워요. 정답은 '+nums[q.a]}</b>${esc(q.ex)}`;
+  $('#nxw').innerHTML=`<button class="btn" id="nx">${idx===S.qs.length-1?'전시 마치기':'다음 문제'}</button>`;bindNav();drawScene(S,'')};
+ if(done)fin();else $$('.opts button',box).forEach(b=>b.onclick=()=>{st.exam[q.id]=+b.dataset.i;save();fin()})};
+
+/* ---------- 책문 저울 ---------- */
+const chaek=(king,box)=>{const d=CHAEK[king],r=st.chaek[king]||(st.chaek[king]={c:{},v:''}),vs=d.v||V3;
+ box.innerHTML=`<div class="card"><div class="kicker"><span><span class="king">${esc(king)}</span>책문 연습 · 공과 저울</span><span>정답 없이 내 생각 정리하기</span></div>
+  <p class="prompt">임금께서 물으시길, "${esc(d.q)}"</p>
+  <div class="scale" id="scale"></div>
+  <p style="margin:6px 0 0;color:var(--sub)">카드마다 <b style="color:#1f7a40">${G}</b>인지 <b style="color:var(--r)">${X}</b>인지 골라 저울에 올려 보세요.</p>
+  <div class="ccards">${d.cards.map((c,i)=>`<div class="ccard"><span>${esc(c)}</span><div class="ch"><button type="button" data-i="${i}" data-v="g">${G}</button><button type="button" data-i="${i}" data-v="b">${X}</button></div></div>`).join('')}</div>
+  <div id="vbox"></div>${navHTML()}</div>`;bindNav();
+ const draw=()=>{const g=d.cards.filter((c,i)=>r.c[i]==='g'),b=d.cards.filter((c,i)=>r.c[i]==='b');const ang=Math.max(-14,Math.min(14,(b.length-g.length)*6));
+  const pan=(x,list,col)=>`<g transform="translate(${x},70)"><path d="M0 0 -52 70M0 0 52 70" stroke="#6b4226" stroke-width="2"/><path d="M-64 70h128q-10 26-64 26t-64-26z" fill="${col}" opacity=".9"/>${list.map((t,i)=>`<rect x="-58" y="${44-i*18}" width="116" height="16" rx="4" fill="#fffdf7" stroke="${col}"/><text x="0" y="${56-i*18}" font-size="11" text-anchor="middle" fill="#221d18">${esc(t.length>11?t.slice(0,10)+'…':t)}</text>`).join('')}</g>`;
+  $('#scale').innerHTML=`<svg viewBox="0 0 540 250" role="img" aria-label="공 ${g.length}개, 과 ${b.length}개"><rect x="262" y="70" width="16" height="132" fill="#8a5a2b"/><path d="M210 212h120l-16-14h-88z" fill="#6b4226"/>
+   <g class="beam" style="transform:rotate(${ang}deg)"><rect x="96" y="64" width="348" height="12" rx="6" fill="#a8743e"/>
+    <g style="transform:rotate(${-ang}deg);transform-origin:106px 70px">${pan(106,g,'#1f7a40')}</g><g style="transform:rotate(${-ang}deg);transform-origin:434px 70px">${pan(434,b,'#c8402a')}</g></g>
+   <circle cx="270" cy="70" r="10" fill="#e8b23a"/><text x="30" y="242" font-family="Jua" font-size="20" fill="#1f7a40">${G} ${g.length}</text><text x="510" y="242" text-anchor="end" font-family="Jua" font-size="20" fill="#c8402a">${X} ${b.length}</text></svg>`;
+  $$('.ccard button',box).forEach(x=>x.setAttribute('aria-pressed',r.c[x.dataset.i]===x.dataset.v));
+  const all=d.cards.every((c,i)=>r.c[i]);
+  $('#vbox').innerHTML=all?`<p class="jua" style="font-size:20px;margin:14px 0 4px">저울을 보고 나의 판정을 내려 보세요</p><div class="verdict">${vs.map(v=>`<button type="button" data-v="${esc(v)}" aria-pressed="${r.v===v}">${esc(v)}</button>`).join('')}</div>`:'';
+  $$('#vbox button').forEach(x=>x.onclick=()=>{r.v=x.dataset.v;save();draw()});
+  $('#nxw').innerHTML=r.v?'<button class="btn" id="nx">답안 제출</button>':'';bindNav()};
+ $$('.ccard button',box).forEach(x=>x.onclick=()=>{r.c[x.dataset.i]=x.dataset.v;save();draw()});draw()};
+
+/* ---------- 경종 대화 ---------- */
+const talk=(key,box)=>{const d=TALK[key];let ans=null;
+ const draw=()=>{box.innerHTML=`<div class="card story"><div class="kicker"><span class="king">경종</span><span>${esc(d.who)}</span></div>
+  <div class="talk"><b>성균관 유생</b><br>${d.open}</div>
+  <div class="opts one">${d.o.map((t,i)=>`<button type="button" data-i="${i}" class="${ans===d.a&&i===d.a?'right':''}" ${ans===d.a?'disabled':''}>${esc(t)}</button>`).join('')}</div>
+  ${ans===null?'':ans===d.a?`<div class="talk"><b>성균관 유생</b><br>${d.right}</div>`:`<div class="talk" style="background:light-dark(#fbe9e4,#3e2622)"><b>성균관 유생</b><br>${esc(d.w[ans])} 다시 한 번 골라 보시오.</div>`}
+  ${navHTML(ans===d.a?'<button class="btn" id="nx">고개를 끄덕인다</button>':'')}</div>`;bindNav();
+  $$('.opts button',box).forEach(b=>b.onclick=()=>{ans=+b.dataset.i;draw()})};
+ draw()};
+
+/* ---------- 붕당 여정 + 표 ---------- */
+const treeSVG=(on)=>{const rows=['선조','광해군','인조','효종','현종','숙종'],Y0=[0,132,180,226,262,306],Y1=[132,180,226,262,306,440];
+ const star=(x,y)=>{let d='';for(let i=0;i<16;i++){const r=i%2?22:38,a=i*Math.PI/8;d+=(i?'L':'M')+(x+Math.cos(a)*r*1.15).toFixed(1)+' '+(y+Math.sin(a)*r*.8).toFixed(1)}return d+'Z'};
+ const node=(k,x,y,w,h,col,shape)=>`<g class="tn${on.includes(k)?' on':''}" data-k="${k}" tabindex="0" role="button" aria-label="${k} 설명 보기">${shape==='c'?`<circle cx="${x}" cy="${y}" r="${w}" fill="${col}"/>`:shape==='s'?`<path d="${star(x,y)}" fill="${col}"/>`:`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="6" fill="${col}"/>`}<text x="${x}" y="${y+6}" text-anchor="middle" font-family="Jua" font-size="17" fill="#fff">${k}</text></g>`;
+ const L=hi=>`stroke="${hi?'#e8b23a':'#8b8b8b'}" stroke-width="${hi?5:2.5}"`;
+ const has=k=>on.includes(k);
+ return `<svg viewBox="0 0 400 440" role="img" aria-label="붕당 정치의 전개 표">
+  ${rows.map((r,i)=>`<rect x="4" y="${Y0[i]+2}" width="70" height="${Y1[i]-Y0[i]-4}" rx="6" fill="#8ea0b8"/><text x="39" y="${(Y0[i]+Y1[i])/2+6}" text-anchor="middle" font-family="Jua" font-size="16" fill="#fff">${r}</text>`).join('')}
+  <path d="M170 64v14H130v16" fill="none" ${L(has('북인'))}/><path d="M170 78h40v16" fill="none" ${L(has('남인')&&!has('북인'))}/>
+  <path d="M130 123v32" fill="none" ${L(has('북인'))}/><path d="M122 156h16" stroke="#8b8b8b" stroke-width="3"/>
+  ${has('북인')&&has('남인')?'<path d="M138 140Q175 150 205 175" fill="none" stroke="#e8b23a" stroke-width="4" stroke-dasharray="6 5"/>':''}
+  <path d="M210 123V348" fill="none" ${L(has('남인'))}/><path d="M200 350h20" stroke="#8b8b8b" stroke-width="3"/>
+  <path d="M320 64V380" fill="none" ${L(has('서인'))}/><path d="M320 380H280v16" fill="none" ${L(has('노론'))}/><path d="M320 380h40v16" fill="none" ${L(has('소론'))}/>
+  <path d="M210 284h110M210 340h110" stroke="#c8402a" stroke-width="2" stroke-dasharray="5 4"/>
+  ${node('동인',170,44,24,0,'#5f8a4e','c')}${node('서인',320,44,24,0,'#d18b2a','c')}
+  ${node('북인',130,108,60,30,'#8fae4f')}${node('남인',210,108,60,30,'#8fae4f')}
+  ${node('예송',265,284,0,0,'#e36a6a','s')}${node('환국',265,340,0,0,'#e36a6a','s')}
+  ${node('노론',280,412,62,30,'#d8a33a')}${node('소론',360,412,62,30,'#d8a33a')}
+ </svg>`};
+const faction=box=>{let path=[...(st.fpath||[])],state='start',party='',yesongMsg='';
+ if(st.faction){state='res'}
+ const partyOf=()=>path.includes('서인')?'서인':'남인';
+ const draw=()=>{const final=state==='res';const d=final?null:FJ[state];
+  const right=final?`<div class="talk"><b>문지기</b><br>그대는 <b>${esc(st.faction)}</b>! ${FJ.res[st.faction]}</div><p style="color:var(--sub)">왼쪽 표에서 노랗게 빛나는 길이 그대가 걸어온 붕당의 길이오. 표의 칸과 별을 눌러 설명도 볼 수 있소.</p>`
+   :`<div class="talk"><b>문지기 · ${esc(d.yr)}</b><br>${d.p}</div>${yesongMsg?`<div class="talk" style="background:light-dark(#fff6dc,#3a3322)">${yesongMsg}</div>`:''}<div class="opts one">${d.o.map(([t,v])=>`<button type="button" data-v="${v}">${esc(t)}</button>`).join('')}</div>`;
+  box.innerHTML=`<div class="card"><div class="kicker"><span>도성 문 · 나는 무슨 파?</span><span>붕당 표를 보면서 골라 보세요</span></div>
+   <div class="treebox"><div class="tree">${treeSVG(final?st.fpath:path)}<div class="tinfo" id="tinfo">표의 칸과 별을 누르면 설명이 나와요.</div></div><div>${right}</div></div>
+   ${navHTML(final?'<button type="button" id="again">다시 해 보기</button> <button class="btn" id="nx">도성 안으로 들어가기</button>':'')}</div>`;bindNav();
+  $$('.tn',box).forEach(g=>{const o=()=>{$('#tinfo').innerHTML=`<b>${g.dataset.k}</b> · ${esc(TREE[g.dataset.k])}`};g.onclick=o;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}}});
+  const ag=$('#again');if(ag)ag.onclick=()=>{st.faction='';st.fpath=[];save();path=[];state='start';yesongMsg='';draw()};
+  $$('.opts button',box).forEach(b=>b.onclick=()=>{const v=b.dataset.v;yesongMsg='';
+   if(state==='start'){path=[v];state=v==='동인'?'동인':'예송'}
+   else if(state==='동인'){path.push(v);state=v==='북인'?'북인':'예송'}
+   else if(state==='북인'){path.push('남인');state='예송'}
+   else if(state==='예송'){const p=partyOf(),mine=p==='서인'?'1년':'3년';path.push('예송');
+    yesongMsg=v===mine?`<b>${p}다운 주장이오!</b> 1차 예송은 서인(1년)이, 2차 예송은 남인(1년, 서인은 9개월)이 이겼소.`:`<b>어라, 그건 ${p==='서인'?'남인':'서인'}의 주장이오!</b> 서인은 1년, 남인은 3년을 주장했소. 1차는 서인이, 2차는 남인이 이겼소.`;
+    path.push('환국');state=p==='서인'?'환국서':'환국남'}
+   else if(state==='환국남'){st.faction='남인';st.fpath=path;save();state='res'}
+   else if(state==='환국서'){path.push(v);st.faction=v;st.fpath=path;save();state='res'}
+   draw()})};
+ draw()};
+
+/* ---------- 결과 ---------- */
+const SUBMIT_URL='https://script.google.com/macros/s/AKfycbyUz2AfUaXEJizNKUAB2YRhYsc2vTSQXss6l5sOilCDHLoU4UI7aLWyhcqd9QEGvb6F/exec';/* 구글 Apps Script 웹 앱 주소 */
+const getDL=async()=>{try{if(!window.claude||!window.claude.use)return null;return await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){return null}};
+const renderResult=()=>{const sc=score(),rank=rankOf(sc.pct),pass=rank!=='낙방';
+ const kings=Object.keys(CHAEK).filter(k=>st.chaek[k]&&st.chaek[k].v);
+ const d=new Date(),date=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`;
+ const rows=`<tr><td>한 번에 맞힌 비율</td><td>${sc.pct}%</td></tr><tr><td>관문 문제 (한 번에 맞힘)</td><td>${sc.g} / ${GATE_Q}</td></tr><tr><td>전시 점수</td><td>${sc.e} / ${EXAM_PTS}점</td></tr>${kings.map(k=>`<tr><td>책문 · ${k}</td><td>${esc(st.chaek[k].v)}</td></tr>`).join('')}<tr><td>나의 붕당</td><td>${esc(st.faction||'-')}</td></tr><tr><td>날짜</td><td>${date}</td></tr>`;
+ $('#resultBox').innerHTML=`<div class="scene-box" style="margin-top:14px"><svg class="scene" viewBox="0 0 800 400" role="img" aria-label="근정전 앞의 선비">${SCENES.palace(1,4,4,pass)}</svg></div>
+ <h2 style="text-align:center;font-size:30px;margin-top:18px">과거 결과 발표</h2>
+ <div class="ladder">${RANKS.map(r=>`<div class="${r[0]===rank?'me':''}"><b>${r[0]}</b><span>${r[1]?r[1]+'% 이상':'60% 미만'} · ${r[2]}</span></div>`).join('')}</div>`+
+ (pass?`<div class="hongpae"><h2>紅牌</h2><p class="who">${esc(st.id)} ${esc(title())}</p><p class="rank">대과 ${esc(rank)}${rank==='장원 급제'?' · 어사화를 하사하노라':''}</p><table><tbody>${rows}</tbody></table><div class="seal">王</div></div>`
+  :`<div class="fail"><h2 style="font-size:34px">낙방</h2><p style="font-size:19px;text-align:center">${esc(title())}, 아쉽구려. 3년 뒤 다음 과거(식년시)를 기약하라!</p><table><tbody>${rows}</tbody></table></div>`)+
+ `<div class="nav" style="justify-content:center;flex-wrap:wrap;gap:10px">${SUBMIT_URL?'<button class="btn" id="subBtn">선생님께 제출하기</button>':''}<button class="btn red" id="saveBtn">결과 저장</button><button id="mp2">과거길 지도</button>${pass?'':'<button class="btn" id="retry">다시 도전하기</button>'}</div><p class="msg" id="cpMsg" style="text-align:center"></p>`;
+ $('#saveBtn').onclick=async()=>{const m=$('#cpMsg');m.textContent='결과 이미지를 만드는 중이에요…';
+  try{const blob=await resultPNG(sc,rank,pass,kings,date);const dl=await getDL();
+   const fn=`대과결과_${st.id||'학번'}_${st.name||'이름'}.png`;
+   if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);m.textContent='저장했어요! 안 되면 결과 화면을 캡처해 주세요.';return}
+   await dl.save({filename:fn,data:blob});m.textContent='저장했어요!'}
+  catch(e){m.textContent=e&&e.code==='declined'?'저장을 취소했어요.':'저장하지 못했어요. 결과 화면을 캡처해 주세요.'}};
+ $('#mp2').onclick=()=>{renderMap();show('map')};
+ const sb=$('#subBtn');if(sb){if(st.submitted)sb.textContent='다시 제출하기';sb.onclick=async()=>{const m=$('#cpMsg');
+  if(st.submitted&&sb.dataset.sure!=='1'){m.textContent='이미 제출했어요. 다시 제출하려면 한 번 더 누르세요.';sb.dataset.sure='1';return}
+  sb.disabled=true;m.textContent='제출하는 중이에요…';
+  const ck=k=>(st.chaek[k]&&st.chaek[k].v)||'';
+  const body=new URLSearchParams({id:"'"+st.id,name:st.name,role:st.role,rank,pct:sc.pct,gate:sc.g,exam:sc.e,c1:ck('광해군'),c2:ck('인조'),c3:ck('효종'),c4:ck('숙종'),c5:ck('영조'),faction:st.faction||''});
+  try{await fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',body});st.submitted=Date.now();save();m.textContent='선생님께 제출했어요! 🏮';sb.textContent='다시 제출하기';sb.dataset.sure=''}
+  catch(e){m.textContent='제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}
+  sb.disabled=false}}
+ const rt=$('#retry');if(rt)rt.onclick=()=>{const keep={id:st.id,name:st.name,role:st.role,started:true};st=Object.assign(fresh(),keep);save();renderMap();show('map')};
+ show('result')};
+const resultPNG=async(sc,rank,pass,kings,date)=>{try{await document.fonts.load('40px "Noto Serif KR"');await document.fonts.load('30px "Jua"');await document.fonts.load('20px "Gowun Dodum"')}catch(e){}
+ const W=900,lines=[['한 번에 맞힌 비율',sc.pct+'%'],['관문 문제 (한 번에 맞힘)',`${sc.g} / ${GATE_Q}`],['전시 점수',`${sc.e} / ${EXAM_PTS}점`],...kings.map(k=>['책문 · '+k,st.chaek[k].v]),['나의 붕당',st.faction||'-'],['날짜',date]];
+ const H=470+lines.length*50,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle=pass?'#b5281c':'#fffdf7';x.fillRect(0,0,W,H);x.strokeStyle='#e8b23a';x.lineWidth=14;x.strokeRect(14,14,W-28,H-28);
+ const ink=pass?'#fff4dc':'#221d18';x.textAlign='center';x.fillStyle=ink;
+ x.font='700 76px "Noto Serif KR",serif';x.fillText(pass?'紅  牌':'낙  방',W/2,130);
+ x.font='700 44px "Noto Serif KR",serif';x.fillText(`${st.id} ${title()}`,W/2,210);
+ x.fillStyle=pass?'#ffd770':'#c8402a';x.font='46px "Jua",sans-serif';x.fillText(pass?`대과 ${rank}`:'3년 뒤 다음 과거를 기약하라',W/2,290);
+ x.font='26px "Gowun Dodum",sans-serif';x.fillStyle=ink;x.fillText('광인효현숙경영 · 대과 급제의 길',W/2,340);
+ lines.forEach(([a,b],i)=>{const y=410+i*50;x.globalAlpha=.4;x.fillRect(70,y-34,W-140,1.5);x.globalAlpha=1;x.textAlign='left';x.font='26px "Gowun Dodum",sans-serif';x.fillText(a,80,y);x.textAlign='right';x.fillText(b,W-80,y)});
+ if(pass){x.save();x.translate(W-110,110);x.rotate(-.14);x.strokeStyle='#ffd770';x.lineWidth=5;x.strokeRect(-46,-46,92,92);x.fillStyle='#ffd770';x.textAlign='center';x.font='700 40px "Noto Serif KR",serif';x.fillText('王',0,14);x.restore()}
+ return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'))};
+
+syncIntro();
+if(st.started){renderMap();show('map')}else show('intro');
+}
+</script>
+</body>
+</html>
